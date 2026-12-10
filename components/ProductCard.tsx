@@ -3,73 +3,105 @@ import { Product } from '@/lib/types';
 
 interface ProductCardProps {
   product: Product;
+  priority?: boolean;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
-  const hasSale = product.salePrice && product.salePrice < product.price;
+const fmt = (n: number) => 'NT$' + n.toLocaleString('en-US');
+
+export default function ProductCard({ product, priority = false }: ProductCardProps) {
+  const hasSale = Boolean(product.salePrice && product.salePrice < product.price);
+  const isOutOfStock = product.status === 'out-of-stock';
+  const isVariable = product.priceMax != null;
+
+  const buttonText = isOutOfStock
+    ? 'Read more'
+    : isVariable
+      ? 'Select options'
+      : 'Add to cart';
 
   return (
-    <div className="product type-product">
-      <div className="product-inner">
-        <div className="woo-product-image">
-          {hasSale && <span className="onsale">特價</span>}
+    <div className="group relative bg-white flex flex-col">
+      {/* Image area */}
+      <div className="relative overflow-hidden">
+        <a href="#" className="block">
+          {hasSale && (
+            <span className="absolute top-2 right-2 z-10 bg-[#EB5A3E] text-white text-xs font-semibold px-2 py-1">
+              Sale!
+            </span>
+          )}
           <Image
             src={product.image}
             alt={product.name}
             width={300}
             height={225}
-            className="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"
+            priority={priority}
+            className="w-full h-auto object-cover"
           />
-          <div className="product-compare-wishlist">
-            <div className="yith-wcwl-add-to-wishlist">
-              <a href="#" className="add_to_wishlist">
-                <i className="yith-wcwl-icon fa fa-heart-o"></i>
-                <span>Add to wishlist</span>
-              </a>
-            </div>
-            <div className="product-compare">
-              <a href="#" className="compare">
-                <i className="fa fa-retweet"></i>
-                <span>Compare</span>
-              </a>
-            </div>
-            <div className="yith-quick-view">
-              <a href="#" className="yith-wcqv-button">
-                <span>Quick View</span>
-              </a>
-            </div>
-          </div>
+        </a>
+
+        {/* Hover overlay icons */}
+        <div className="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* Wishlist */}
+          <a
+            href="#"
+            className="w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-700 hover:bg-[#086abd] hover:text-white transition-colors duration-200 shadow"
+            title="Add to wishlist"
+          >
+            <i className="fa fa-heart-o text-sm"></i>
+          </a>
+          {/* Compare */}
+          <a
+            href="#"
+            className="w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-700 hover:bg-[#086abd] hover:text-white transition-colors duration-200 shadow"
+            title="Compare"
+          >
+            <i className="fas fa-sync text-sm"></i>
+          </a>
+          {/* Quick view */}
+          <a
+            href="#"
+            className="w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-700 hover:bg-[#086abd] hover:text-white transition-colors duration-200 shadow"
+            title="Quick View"
+          >
+            <i className="fas fa-search text-sm"></i>
+          </a>
         </div>
-        <div className="product-inner-contents">
-          <h2 className="woocommerce-loop-product__title product-title">
-            <a href="#">{product.name}</a>
+      </div>
+
+      {/* Content area */}
+      <div className="pt-5 px-0 pb-0 text-center flex flex-col flex-1">
+        <a href="#" className="block flex-1">
+          <h2 className="text-[13px] leading-snug text-gray-900 mb-2 min-h-[36px] hover:text-[#086abd] transition-colors">
+            {product.name}
           </h2>
-          <div className="price">
-            {hasSale ? (
-              <>
-                <span className="woocommerce-Price-amount amount">
-                  <span className="woocommerce-Price-currencySymbol">NT$</span>
-                  {product.salePrice?.toLocaleString()}
-                </span>
-                <del>
-                  <span className="woocommerce-Price-amount amount">
-                    <span className="woocommerce-Price-currencySymbol">NT$</span>
-                    {product.price.toLocaleString()}
-                  </span>
-                </del>
-              </>
-            ) : (
-              <span className="woocommerce-Price-amount amount">
-                <span className="woocommerce-Price-currencySymbol">NT$</span>
-                {product.price.toLocaleString()}
+
+          {/* Price */}
+          <div className="mb-3">
+            {isVariable ? (
+              <span className="text-sm text-gray-700">
+                <span className="text-[#EB5A3E] font-semibold">{fmt(product.price)}</span>
+                {' – '}
+                <span className="text-[#EB5A3E] font-semibold">{fmt(product.priceMax!)}</span>
               </span>
+            ) : hasSale ? (
+              <span className="text-sm">
+                <del className="text-gray-400 mr-1">{fmt(product.price)}</del>
+                <span className="text-gray-900 font-semibold">{fmt(product.salePrice!)}</span>
+              </span>
+            ) : (
+              <span className="text-sm text-gray-700 font-semibold">{fmt(product.price)}</span>
             )}
           </div>
-          <div className="button-cart_button_two">
-            <a href="#" className="button add_to_cart_button ajax_add_to_cart">
-              加入購物車
-            </a>
-          </div>
+        </a>
+
+        {/* Button */}
+        <div className="mt-auto">
+          <a
+            href="#"
+            className="inline-block w-full border border-gray-400 text-gray-700 text-xs font-semibold tracking-wide uppercase py-2 px-4 hover:bg-[#086abd] hover:border-[#086abd] hover:text-white transition-colors duration-200"
+          >
+            {buttonText}
+          </a>
         </div>
       </div>
     </div>

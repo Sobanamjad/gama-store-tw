@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `
         }} />
       </head>
-      <body className="home wp-singular page-template page-template-elementor_header_footer page page-id-2 wp-custom-logo wp-theme-bosa wp-child-theme-bosa-store theme-bosa woocommerce-no-js default-skin no-sidebar site-layout-full transparent-header elementor-default elementor-template-full-width elementor-kit-57 elementor-page elementor-page-2">{children}</body>
+      <body className="home wp-singular page-template page-template-elementor_header_footer page page-id-2 wp-custom-logo wp-theme-bosa wp-child-theme-bosa-store theme-bosa woocommerce woocommerce-no-js default-skin no-sidebar site-layout-full transparent-header elementor-default elementor-template-full-width elementor-kit-57 elementor-page elementor-page-2">{children}</body>
     </html>
   );
 }
