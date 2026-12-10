@@ -1,7 +1,8 @@
-import { products } from '@/lib/products';
+import { getProducts } from '@/lib/products';
 import ProductCard from './ProductCard';
 
-export default function FeaturedProducts() {
+export default async function FeaturedProducts() {
+  const products = await getProducts();
   return (
     <section className="elementor-section elementor-top-section elementor-section-boxed elementor-section-height-default elementor-section-height-default">
       <div className="elementor-container elementor-column-gap-default">

@@ -220,3 +220,33 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Preloader fixes */
+#site-preloader {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  z-index: 9999999;
+  top: 0;
+  left: 0;
+}
+
+#site-preloader .preloader-content {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  transform: none;
+  max-width: 40px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+#site-preloader .preloader-content img {
+  max-width: 40px;
+  height: auto;
+}

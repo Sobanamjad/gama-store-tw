@@ -4,6 +4,7 @@ export interface Product {
   image: string;
   price: number;
   salePrice?: number;
+  priceMax?: number;
   status: 'in-stock' | 'out-of-stock';
   category: string;
 }
