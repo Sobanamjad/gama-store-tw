@@ -10,11 +10,17 @@ export default function Home() {
       <Preloader />
       <div id="page" className="site">
         <a className="skip-link screen-reader-text" href="#content">Skip to content</a>
-        <Header />
-        <div data-elementor-type="wp-page" className="elementor elementor-2" data-elementor-post-type="page">
+
+        {/* Hero section with header overlaid on top (transparent header effect) */}
+        <div className="relative">
+          <Header />
           <Hero />
-          <FeaturedProducts />
         </div>
+
+        <main id="content">
+          <FeaturedProducts />
+        </main>
+
         <Footer />
       </div>
     </>
