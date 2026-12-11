@@ -308,6 +308,76 @@ form.cart div.quantity input.qty {
   width: 30%;
 }
 
+/* Variations table (C-series variable product) */
+table.variations {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+table.variations th.label {
+  padding: 8px 12px 8px 0;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+  width: 160px;
+  vertical-align: middle;
+}
+table.variations td.value {
+  padding: 8px 0;
+  vertical-align: middle;
+}
+table.variations td.value select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  height: 42px;
+  cursor: pointer;
+}
+.single_add_to_cart_button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Product description tables (Tesla C-series etc.) */
+.tesla-info-table,
+.tesla-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 14px;
+}
+.tesla-info-table td,
+.tesla-spec-table td,
+.tesla-spec-table th {
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  vertical-align: middle;
+}
+.tesla-info-table td:first-child,
+.tesla-spec-table thead td {
+  background: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+}
+.elementor-widget-wrap ol,
+.elementor-widget-wrap ul {
+  padding-left: 24px;
+  margin: 10px 0 16px;
+}
+.elementor-widget-wrap ol li,
+.elementor-widget-wrap ul li {
+  margin-bottom: 6px;
+  color: #333;
+  line-height: 1.7;
+}
+.elementor-widget-wrap h1,
+.elementor-widget-wrap h2 {
+  margin: 20px 0 10px;
+}
+
 /* Level-3 dropdown — opens to the right of level-2 */
 .sub-menu-level-3 {
   position: absolute !important;
