@@ -32,8 +32,8 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <Image
             src={product.image}
             alt={product.name}
-            width={300}
-            height={225}
+            width={250}
+            height={188}
             priority={priority}
             className="w-full h-auto object-cover"
           />
@@ -98,7 +98,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         <div className="mt-auto">
           <a
             href="#"
-            className="inline-block w-full border border-gray-400 text-gray-700 text-xs font-semibold tracking-wide uppercase py-2 px-4 hover:bg-[#086abd] hover:border-[#086abd] hover:text-white transition-colors duration-200"
+            className="inline-block w-full bg-[#333333] text-white text-[11px] font-semibold tracking-wide uppercase py-1.5 px-3 hover:bg-[#086abd] transition-colors duration-200 rounded-sm"
           >
             {buttonText}
           </a>

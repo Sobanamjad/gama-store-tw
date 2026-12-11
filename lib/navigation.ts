@@ -3,7 +3,7 @@ import { NavItem } from './types';
 export const navigation: NavItem[] = [
   {
     label: 'GAMA 官網首頁',
-    href: '/'
+    href: 'https://www.gama.tw/'
   },
   {
     label: 'GAMA 商城',

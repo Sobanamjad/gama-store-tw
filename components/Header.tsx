@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { navigation } from '@/lib/navigation';
 
@@ -66,7 +65,7 @@ export default function Header() {
           <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
 
             {/* Logo */}
-            <Link href="/" style={{ flexShrink: 0, lineHeight: 0 }}>
+            <a href="https://www.gama.tw/" target="_blank" rel="noopener noreferrer" style={{ flexShrink: 0, lineHeight: 0 }}>
               <Image
                 src="/assets/images/gama-logo110-1.png"
                 alt="GAMA"
@@ -74,7 +73,7 @@ export default function Header() {
                 height={45}
                 priority
               />
-            </Link>
+            </a>
 
             {/* ── Desktop nav ── */}
             {!isMobile && (
@@ -88,6 +87,8 @@ export default function Header() {
                   >
                     <a
                       href={item.href ?? '#'}
+                      target={item.href?.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -126,6 +127,8 @@ export default function Header() {
                           <li key={child.label}>
                             <a
                               href={child.href ?? '#'}
+                              target={child.href?.startsWith('http') ? '_blank' : undefined}
+                              rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                               style={{ display: 'block', padding: '9px 16px', fontSize: 13, color: '#444', textDecoration: 'none' }}
                               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#086abd'; (e.currentTarget as HTMLElement).style.background = '#f5f5f5'; }}
                               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#444'; (e.currentTarget as HTMLElement).style.background = 'none'; }}
@@ -205,11 +208,13 @@ export default function Header() {
                 <div key={item.label} style={{ borderBottom: '1px solid #f0f0f0' }}>
                   <a
                     href={item.href ?? '#'}
+                    target={item.href?.startsWith('http') ? '_blank' : undefined}
+                    rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                     style={{
                       display: 'block', padding: '12px 20px', fontSize: 13, fontWeight: 500,
                       color: item.label === 'GAMA 商城' ? '#086abd' : '#333', textDecoration: 'none',
                     }}
-                    onClick={() => !item.children && setMobileOpen(false)}
+                    onClick={() => !item.children && !item.href?.startsWith('http') && setMobileOpen(false)}
                   >
                     {item.label}
                   </a>
@@ -219,8 +224,10 @@ export default function Header() {
                         <a
                           key={child.label}
                           href={child.href ?? '#'}
+                          target={child.href?.startsWith('http') ? '_blank' : undefined}
+                          rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                           style={{ display: 'block', padding: '8px 20px 8px 0', fontSize: 13, color: '#555', textDecoration: 'none' }}
-                          onClick={() => setMobileOpen(false)}
+                          onClick={() => !child.href?.startsWith('http') && setMobileOpen(false)}
                         >
                           {child.label}
                         </a>

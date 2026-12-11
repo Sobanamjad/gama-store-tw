@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { navigation } from '@/lib/navigation';
 
 export default function Footer() {
@@ -18,7 +17,13 @@ export default function Footer() {
                       {navigation.map((item, index) => (
                         <li key={index} className="menu-item menu-item-type-custom menu-item-object-custom">
                           {item.href ? (
-                            <Link href={item.href}>{item.label}</Link>
+                            <a
+                              href={item.href}
+                              target={item.href?.startsWith('http') ? '_blank' : undefined}
+                              rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                            >
+                              {item.label}
+                            </a>
                           ) : (
                             <a href="#">{item.label}</a>
                           )}
