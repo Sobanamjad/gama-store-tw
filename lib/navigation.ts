@@ -21,8 +21,8 @@ export const navigation: NavItem[] = [
           { label: 'GAMA TESLA 2026 早鳥線上預約', href: '/tesla-2026' },
           { label: 'GAMA 納智捷n7專案', href: '/n7' },
           { label: 'GAMA MG全系列隔熱紙 2026 線上預約方案', href: '/mg' },
-          { label: 'GAMA MG車款天窗TX系列售價', href: 'https://gama-store.tw/product/gama-mg%e8%bb%8a%e6%ac%be%e5%a4%a9%e7%aa%97%e5%94%ae%e5%83%b9/' },
-          { label: 'GAMA KIA EV6全系列隔熱紙 2026 線上預約方案', href: 'https://gama-store.tw/product/gama-kia-ev6%E5%85%A8%E7%B3%BB%E5%88%97%E9%9A%94%E7%86%B1%E7%B4%99-2023-%E7%B7%9A%E4%B8%8A%E9%A0%90%E7%B4%84%E6%96%B9%E6%A1%88/' },
+          { label: 'GAMA MG車款天窗TX系列售價', href: '/mg-tx' },
+          { label: 'GAMA KIA EV6全系列隔熱紙 2026 線上預約方案', href: '/kia-ev6' },
         ]
       },
       {
