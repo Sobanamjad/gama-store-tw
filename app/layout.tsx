@@ -49,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/assets/wckol-rwd.css" />
         <link rel="stylesheet" href="/assets/photoswipe.min.css" />
         <link rel="stylesheet" href="/assets/default-skin.min.css" />
+        <link rel="stylesheet" href="/assets/thwepof-public.min.css" />
         
         {/* Inline styles from original HTML */}
         <style dangerouslySetInnerHTML={{

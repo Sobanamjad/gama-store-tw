@@ -84,7 +84,7 @@ body.woocommerce-page .site-content {
 
 /* Fallback for Next.js inner pages that don't have WP body classes */
 .inner-page-content {
-  padding-top: 160px;
+  padding-top: 80px;
 }
 
 /* Preloader fixes */
@@ -121,7 +121,76 @@ body.woocommerce-page .site-content {
 
 /* Product page content top padding */
 .product-page-content {
-  padding-top: 160px;
+  padding-top: 80px;
+}
+
+/* thwepo form table — label/value columns */
+form.cart table.thwepo-extra-options td.label.leftside {
+  padding: 8px 12px 8px 0;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 500;
+  color: #333;
+  width: 180px;
+}
+form.cart table.thwepo-extra-options td.value.leftside {
+  padding: 8px 0;
+  vertical-align: middle;
+  width: 100%;
+}
+form.cart table.thwepo-extra-options select.thwepof-input-field {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  height: 42px;
+  cursor: pointer;
+  appearance: auto;
+}
+form.cart table.thwepo-extra-options abbr.required {
+  color: red;
+  text-decoration: none;
+}
+form.cart table.thwepo-extra-options label.label-tag {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+/* Quantity input */
+form.cart div.quantity {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+form.cart div.quantity input.qty {
+  width: 65px;
+  height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d9d9d9;
+  text-align: center;
+  font-size: 15px;
+}
+/* Add to cart button */
+.single_add_to_cart_button.button.alt {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #EB5A3E;
+  color: #fff !important;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 12px;
+  transition: background-color 0.2s;
+}
+.single_add_to_cart_button.button.alt:hover {
+  background-color: #c94a30;
 }
 
 /* Gallery 40% / Summary 56% — mirrors original WP body.single.woocommerce */

@@ -29,7 +29,7 @@ export default function Header() {
         <div className="overlay-header">
 
           {/* ── TOP HEADER: search icon ── */}
-          <div className="top-header">
+          <div className={`top-header${!isHomePage ? ' d-none' : ''}`}>
             <div className="top-header-inner">
               <div className="container">
                 <div className="row align-items-center">
