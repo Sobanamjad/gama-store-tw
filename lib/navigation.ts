@@ -18,7 +18,7 @@ export const navigation: NavItem[] = [
           { label: 'GAMA TESLA 特斯拉專屬C系列隔熱紙優惠專案', href: '/tesla-c-series' },
           { label: 'GAMA 線上預約方案', href: '/reservation' },
           { label: 'GAMA 一般車款C系列專案', href: '/c-series' },
-          { label: 'GAMA TESLA 2026 早鳥線上預約', href: 'https://gama-store.tw/product/gama-tesla-%E7%B7%9A%E4%B8%8A%E9%A0%90%E7%B4%84%E6%96%B9%E6%A1%88/' },
+          { label: 'GAMA TESLA 2026 早鳥線上預約', href: '/tesla-2026' },
           { label: 'GAMA 納智捷n7專案', href: 'https://gama-store.tw/product/%e7%b4%8d%e6%99%ba%e6%8d%b7-n7-%e8%bb%8a%e6%ac%be%e9%9a%94%e7%86%b1%e8%86%9c%e5%b0%88%e6%a1%88%ef%bc%8c%e7%b7%9a%e4%b8%8a%e9%a0%90%e7%b4%84%e9%80%81%e5%a5%bd%e7%a6%ae%e3%80%82/' },
           { label: 'GAMA MG全系列隔熱紙 2026 線上預約方案', href: 'https://gama-store.tw/product/gama-mg%E5%85%A8%E7%B3%BB%E5%88%97%E9%9A%94%E7%86%B1%E7%B4%99-2023-%E7%B7%9A%E4%B8%8A%E9%A0%90%E7%B4%84%E6%96%B9%E6%A1%88/' },
           { label: 'GAMA MG車款天窗TX系列售價', href: 'https://gama-store.tw/product/gama-mg%e8%bb%8a%e6%ac%be%e5%a4%a9%e7%aa%97%e5%94%ae%e5%83%b9/' },
