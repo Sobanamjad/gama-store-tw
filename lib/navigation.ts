@@ -7,7 +7,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: 'GAMA 商城',
-    href: '/shop'
+    href: '/'
   },
   {
     label: 'GAMA方案',

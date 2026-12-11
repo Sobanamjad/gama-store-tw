@@ -75,6 +75,18 @@ img {
   height: 100%;
 }
 
+/* Inner pages (login, register etc.) — push content below fixed header */
+body.page .site-content,
+body.woocommerce-account .site-content,
+body.woocommerce-page .site-content {
+  padding-top: 160px;
+}
+
+/* Fallback for Next.js inner pages that don't have WP body classes */
+.inner-page-content {
+  padding-top: 160px;
+}
+
 /* Preloader fixes */
 #site-preloader {
   display: flex !important;

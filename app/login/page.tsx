@@ -1,76 +1,111 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
+export const metadata = {
+  title: '登入 – GAMA線上商城',
+};
+
 export default function LoginPage() {
   return (
     <>
       <Header />
-      <div className="site">
+      <div id="page" className="site">
         <a className="skip-link screen-reader-text" href="#content">Skip to content</a>
 
-        <main id="content" className="pt-24 pb-16 px-4 min-h-screen">
-          <div className="max-w-md mx-auto">
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-              <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">登入 – GAMA線上商城</h1>
+        <div id="content" className="site-content inner-page-content">
+          <div className="container">
+            <section className="wrap-detail-page">
+              <h1 className="page-title entry-title">登入</h1>
 
-              <form className="space-y-4">
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                    電子郵件
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#086abd] focus:border-transparent"
-                  />
+              <div className="breadcrumb-wrap">
+                <div className="breadcrumbs">
+                  <span>
+                    <a href="/" title="Go to GAMA線上商城.">GAMA線上商城</a>
+                  </span>
+                  {' > '}
+                  <span>登入</span>
                 </div>
+              </div>
 
-                <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                    密碼
-                  </label>
-                  <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#086abd] focus:border-transparent"
-                  />
+              <div className="row">
+                <div id="primary" className="content-area col-12">
+                  <main id="main" className="site-main">
+                    <article id="post-9" className="post-9 page type-page status-publish hentry">
+                      <div className="entry-content">
+                        <div className="woocommerce">
+                          <div className="woocommerce-notices-wrapper"></div>
+
+                          <h2>Login</h2>
+
+                          <form
+                            className="woocommerce-form woocommerce-form-login login"
+                            method="post"
+                            action="https://gama-store.tw/my-account/"
+                          >
+                            <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                              <label htmlFor="username">
+                                Username or email address&nbsp;<span className="required">*</span>
+                              </label>
+                              <input
+                                type="text"
+                                className="woocommerce-Input woocommerce-Input--text input-text"
+                                name="username"
+                                id="username"
+                                autoComplete="username"
+                              />
+                            </p>
+
+                            <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                              <label htmlFor="password">
+                                Password&nbsp;<span className="required">*</span>
+                              </label>
+                              <span className="password-input">
+                                <input
+                                  className="woocommerce-Input woocommerce-Input--text input-text"
+                                  type="password"
+                                  name="password"
+                                  id="password"
+                                  autoComplete="current-password"
+                                />
+                              </span>
+                            </p>
+
+                            <p className="form-row">
+                              <label className="woocommerce-form__label woocommerce-form__label-for-checkbox woocommerce-form-login__rememberme">
+                                <input
+                                  className="woocommerce-form__input woocommerce-form__input-checkbox"
+                                  name="rememberme"
+                                  type="checkbox"
+                                  id="rememberme"
+                                  value="forever"
+                                />
+                                {' '}<span>Remember me</span>
+                              </label>
+                              <button
+                                type="submit"
+                                className="woocommerce-button button woocommerce-form-login__submit"
+                                name="login"
+                                value="Log in"
+                              >
+                                Log in
+                              </button>
+                            </p>
+
+                            <p className="woocommerce-LostPassword lost_password">
+                              <a href="https://gama-store.tw/my-account/lost-password/">
+                                Lost your password?
+                              </a>
+                            </p>
+                          </form>
+                        </div>
+                      </div>
+                    </article>
+                  </main>
                 </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <input
-                      type="checkbox"
-                      id="remember"
-                      name="remember"
-                      className="h-4 w-4 text-[#086abd] focus:ring-[#086abd] border-gray-300 rounded"
-                    />
-                    <label htmlFor="remember" className="ml-2 block text-sm text-gray-700">
-                      記住我
-                    </label>
-                  </div>
-                  <a href="#" className="text-sm text-[#086abd] hover:underline">
-                    忘記密碼？
-                  </a>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#086abd] text-white py-2 px-4 rounded-md hover:bg-[#065a9f] transition-colors duration-200 font-semibold"
-                >
-                  登入
-                </button>
-              </form>
-
-              <p className="mt-6 text-center text-sm text-gray-600">
-                還沒有帳號？ <a href="/register" className="text-[#086abd] hover:underline font-semibold">註冊</a>
-              </p>
-            </div>
+              </div>
+            </section>
           </div>
-        </main>
+        </div>
 
         <Footer />
       </div>

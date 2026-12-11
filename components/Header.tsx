@@ -1,22 +1,18 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { navigation } from '@/lib/navigation';
 
 export default function Header() {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 1024);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
 
   const handleMouseEnter = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -28,154 +24,143 @@ export default function Header() {
 
   return (
     <>
-      {/* ════════════════════════════════════════
-          HEADER — absolute, sits on top of hero
-      ════════════════════════════════════════ */}
-      <header style={{
-        position: 'absolute',
-        top: 0, left: 0, right: 0,
-        zIndex: 50,
-        width: '100%',
-      }}>
+      <header id="masthead" className="site-header header-two">
+        <div className="overlay-header">
 
-        {/* Search overlay */}
-        {searchOpen && (
-          <div style={{ background: 'rgba(255,255,255,0.97)', padding: '12px 24px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-            <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 12 }}>
-              <form style={{ display: 'flex', flex: 1, border: '1px solid #ccc', borderRadius: 4 }}>
-                <input
-                  type="search"
-                  placeholder="搜尋產品..."
-                  autoFocus
-                  style={{ flex: 1, padding: '8px 14px', outline: 'none', fontSize: 14, background: 'transparent', color: '#333' }}
-                />
-                <button type="submit" style={{ padding: '0 14px', color: '#666', background: 'none', border: 'none', cursor: 'pointer' }}>
-                  <i className="fas fa-search" />
-                </button>
-              </form>
-              <button onClick={() => setSearchOpen(false)} style={{ background: 'none', border: 'none', fontSize: 18, cursor: 'pointer', color: '#999' }}>
-                <i className="fas fa-times" />
-              </button>
+          {/* ── TOP HEADER: search icon ── */}
+          <div className="top-header">
+            <div className="top-header-inner">
+              <div className="container">
+                <div className="row align-items-center">
+                  {/* left col – empty (contact info not used) */}
+                  <div className="col-lg-8 d-none d-lg-block">
+                    <div className="header-contact"><ul><li></li></ul></div>
+                  </div>
+                  {/* right col – search icon */}
+                  <div className="col-lg-4">
+                    <div className="header-icons">
+                      <div id="search-form" className="header-search-wrap d-none d-lg-inline-block">
+                        <button className="search-icon" onClick={() => setSearchOpen(!searchOpen)}>
+                          <span className="fas fa-search"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* search form dropdown */}
+              <div className={`header-search${searchOpen ? ' active' : ''}`}>
+                <div className="container">
+                  <form role="search" method="get" className="search-form" action="/">
+                    <label>
+                      <span className="screen-reader-text">搜尋關鍵字:</span>
+                      <input type="search" className="search-field" placeholder="搜尋..." name="s" defaultValue="" />
+                    </label>
+                    <input type="submit" className="search-submit" value="搜尋" />
+                    <button type="submit" className="search-button">
+                      <span className="fas fa-search"></span>
+                    </button>
+                  </form>
+                  <button className="close-button" onClick={() => setSearchOpen(false)}>
+                    <span className="fas fa-times"></span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        )}
+          {/* ── END TOP HEADER ── */}
 
-        {/* ── Main bar ── */}
-        <div style={{ padding: '18px 24px' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+          {/* ── BOTTOM HEADER: logo + nav in one row ── */}
+          <div
+            className="bottom-header header-image-wrap fixed-header"
+            style={!isHomePage ? {
+              backgroundColor: '#fff',
+              position: 'fixed',
+              top: 0, left: 0, right: 0,
+              zIndex: 999,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+            } : {}}
+          >
+            <div className="container">
+              <div className="row align-items-center">
 
-            {/* Logo */}
-            <a href="https://www.gama.tw/" target="_blank" rel="noopener noreferrer" style={{ flexShrink: 0, lineHeight: 0 }}>
-              <Image
-                src="/assets/images/gama-logo110-1.png"
-                alt="GAMA"
-                width={110}
-                height={45}
-                priority
-              />
-            </a>
+                {/* Logo col */}
+                <div className="col-lg-3">
+                  <div className="site-branding">
+                    <Link href="/" rel="home">
+                      <Image
+                        src="/assets/images/gama-logo110-1.png"
+                        id="headerLogo"
+                        alt="GAMA"
+                        width={110}
+                        height={45}
+                        priority
+                      />
+                    </Link>
+                  </div>
 
-            {/* ── Desktop nav ── */}
-            {!isMobile && (
-              <nav style={{ display: 'flex', alignItems: 'center', flex: 1, justifyContent: 'center' }}>
-                {navigation.map((item) => (
-                  <div
-                    key={item.label}
-                    style={{ position: 'relative' }}
-                    onMouseEnter={() => item.children && handleMouseEnter(item.label)}
-                    onMouseLeave={handleMouseLeave}
-                  >
-                    <a
-                      href={item.href ?? '#'}
-                      target={item.href?.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 4,
-                        padding: '8px 12px',
-                        fontSize: 13,
-                        fontWeight: 500,
-                        whiteSpace: 'nowrap',
-                        color: item.label === 'GAMA 商城' ? '#086abd' : '#fff',
-                        textDecoration: 'none',
-                        transition: 'color 0.2s',
-                      }}
-                      onMouseEnter={(e) => { if (item.label !== 'GAMA 商城') (e.currentTarget as HTMLElement).style.color = '#086abd'; }}
-                      onMouseLeave={(e) => { if (item.label !== 'GAMA 商城') (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-                    >
-                      {item.label}
-                      {item.children && <i className="fas fa-caret-down" style={{ fontSize: 9, opacity: 0.8 }} />}
-                    </a>
+                  {/* Mobile hamburger – shown only on small screens */}
+                  <div className="mobile-menu-container">
+                    <div className="slicknav_menu">
+                      <a
+                        href="#"
+                        aria-haspopup="true"
+                        role="button"
+                        className="slicknav_btn slicknav_collapsed"
+                        onClick={(e) => { e.preventDefault(); setMobileOpen(true); }}
+                      >
+                        <span className="slicknav_menutxt">MENU</span>
+                        <span className="slicknav_icon">
+                          <span className="slicknav_icon-bar"></span>
+                          <span className="slicknav_icon-bar"></span>
+                          <span className="slicknav_icon-bar"></span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
 
-                    {/* Dropdown */}
-                    {item.children && openDropdown === item.label && (
-                      <ul style={{
-                        position: 'absolute',
-                        top: '100%',
-                        left: 0,
-                        minWidth: 170,
-                        background: '#fff',
-                        boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                        borderTop: '2px solid #086abd',
-                        zIndex: 100,
-                        listStyle: 'none',
-                        margin: 0,
-                        padding: '4px 0',
-                      }}>
-                        {item.children.map((child) => (
-                          <li key={child.label}>
-                            <a
-                              href={child.href ?? '#'}
-                              target={child.href?.startsWith('http') ? '_blank' : undefined}
-                              rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                              style={{ display: 'block', padding: '9px 16px', fontSize: 13, color: '#444', textDecoration: 'none' }}
-                              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#086abd'; (e.currentTarget as HTMLElement).style.background = '#f5f5f5'; }}
-                              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#444'; (e.currentTarget as HTMLElement).style.background = 'none'; }}
-                            >
-                              {child.label}
+                {/* Nav col – desktop only */}
+                <div className="col-lg-9 d-none d-lg-block">
+                  <div className="main-navigation-wrap">
+                    <nav id="site-navigation" className="main-navigation">
+                      <ul id="primary-menu" className="menu nav-menu">
+                        {navigation.map((item) => (
+                          <li
+                            key={item.label}
+                            className={`menu-item${item.children ? ' menu-item-has-children' : ''}`}
+                            onMouseEnter={() => item.children && handleMouseEnter(item.label)}
+                            onMouseLeave={() => item.children && handleMouseLeave()}
+                          >
+                            <a href={item.href ?? '#'}>
+                              {item.label}
                             </a>
+                            {item.children && openDropdown === item.label && (
+                              <ul className="sub-menu">
+                                {item.children.map((child) => (
+                                  <li key={child.label} className="menu-item">
+                                    <a href={child.href ?? '#'}>{child.label}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>
-                    )}
+                    </nav>
                   </div>
-                ))}
-              </nav>
-            )}
+                </div>
 
-            {/* ── Right: search + mobile hamburger ── */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
-              {!isMobile && (
-                <button
-                  onClick={() => setSearchOpen(!searchOpen)}
-                  aria-label="Search"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#fff', fontSize: 15, padding: 4 }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#086abd'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-                >
-                  <i className="fas fa-search" />
-                </button>
-              )}
-
-              {isMobile && (
-                <button
-                  onClick={() => setMobileOpen(true)}
-                  aria-label="Open menu"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 5, padding: 4 }}
-                >
-                  <span style={{ display: 'block', width: 24, height: 2, background: '#fff' }} />
-                  <span style={{ display: 'block', width: 24, height: 2, background: '#fff' }} />
-                  <span style={{ display: 'block', width: 24, height: 2, background: '#fff' }} />
-                </button>
-              )}
+              </div>
             </div>
-
           </div>
+          {/* ── END BOTTOM HEADER ── */}
+
         </div>
       </header>
 
-      {/* ════════════════ MOBILE DRAWER ════════════════ */}
+      {/* ── MOBILE SLIDE-IN MENU ── */}
       {mobileOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex' }}>
           <div
@@ -183,63 +168,88 @@ export default function Header() {
             onClick={() => setMobileOpen(false)}
           />
           <div style={{
-            position: 'relative', marginLeft: 'auto', width: 280, maxWidth: '100%',
-            background: '#fff', height: '100%', overflowY: 'auto', boxShadow: '0 0 24px rgba(0,0,0,0.2)',
+            position: 'relative', marginLeft: 'auto',
+            width: 300, maxWidth: '90%',
+            background: '#fff', height: '100%', overflowY: 'auto',
           }}>
+            {/* header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid #eee' }}>
-              <Image src="/assets/images/gama-logo110-1.png" alt="GAMA" width={90} height={36} />
-              <button onClick={() => setMobileOpen(false)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#999' }}>
+              <Image src="/assets/images/gama-logo110-1.png" alt="GAMA" width={90} height={37} />
+              <button
+                onClick={() => setMobileOpen(false)}
+                style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#999' }}
+              >
                 <i className="fas fa-times" />
               </button>
             </div>
 
-            {/* Mobile search */}
-            <div style={{ padding: '12px 20px', borderBottom: '1px solid #eee' }}>
-              <form style={{ display: 'flex', border: '1px solid #ddd', borderRadius: 4 }}>
-                <input type="search" placeholder="搜尋..." style={{ flex: 1, padding: '8px 12px', fontSize: 13, outline: 'none', color: '#333' }} />
-                <button type="submit" style={{ padding: '0 12px', background: 'none', border: 'none', color: '#666', cursor: 'pointer' }}>
-                  <i className="fas fa-search" />
-                </button>
-              </form>
-            </div>
-
+            {/* nav links */}
             <nav>
-              {navigation.map((item) => (
-                <div key={item.label} style={{ borderBottom: '1px solid #f0f0f0' }}>
-                  <a
-                    href={item.href ?? '#'}
-                    target={item.href?.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    style={{
-                      display: 'block', padding: '12px 20px', fontSize: 13, fontWeight: 500,
-                      color: item.label === 'GAMA 商城' ? '#086abd' : '#333', textDecoration: 'none',
-                    }}
-                    onClick={() => !item.children && !item.href?.startsWith('http') && setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                  {item.children && (
-                    <div style={{ background: '#fafafa', paddingLeft: 36, paddingBottom: 4 }}>
-                      {item.children.map((child) => (
-                        <a
-                          key={child.label}
-                          href={child.href ?? '#'}
-                          target={child.href?.startsWith('http') ? '_blank' : undefined}
-                          rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          style={{ display: 'block', padding: '8px 20px 8px 0', fontSize: 13, color: '#555', textDecoration: 'none' }}
-                          onClick={() => !child.href?.startsWith('http') && setMobileOpen(false)}
-                        >
-                          {child.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+              <ul className="slicknav_nav" role="menu" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                {navigation.map((item) => (
+                  <MobileMenuItem key={item.label} item={item} onClose={() => setMobileOpen(false)} />
+                ))}
+              </ul>
             </nav>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+/* ── Mobile menu item with expand/collapse ── */
+function MobileMenuItem({
+  item,
+  onClose,
+}: {
+  item: { label: string; href?: string; children?: { label: string; href?: string }[] };
+  onClose: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  const liStyle: React.CSSProperties = {
+    borderBottom: '1px solid #eee',
+  };
+  const rowStyle: React.CSSProperties = {
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+  };
+  const aStyle: React.CSSProperties = {
+    display: 'block', padding: '10px 20px', color: '#333', textDecoration: 'none', flex: 1,
+  };
+  const toggleStyle: React.CSSProperties = {
+    padding: '10px 16px', background: 'none', border: 'none', cursor: 'pointer', color: '#999',
+  };
+
+  return (
+    <li style={liStyle} role="menuitem">
+      {item.children ? (
+        <>
+          <div style={rowStyle}>
+            <a href={item.href ?? '#'} style={aStyle}>{item.label}</a>
+            <button style={toggleStyle} onClick={() => setOpen(!open)} aria-label="expand">
+              <i className={`fa fa-${open ? 'minus' : 'plus'}`} />
+            </button>
+          </div>
+          {open && (
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, background: '#f9f9f9' }}>
+              {item.children.map((child) => (
+                <li key={child.label} style={{ borderTop: '1px solid #eee' }}>
+                  <a
+                    href={child.href ?? '#'}
+                    style={{ ...aStyle, paddingLeft: 32, fontSize: 14 }}
+                    onClick={onClose}
+                  >
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : (
+        <a href={item.href ?? '#'} style={aStyle} onClick={onClose}>{item.label}</a>
+      )}
+    </li>
   );
 }
