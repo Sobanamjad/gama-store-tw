@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { navigation } from '@/lib/navigation';
+import type { NavItem } from '@/lib/types';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -127,25 +128,13 @@ export default function Header() {
                     <nav id="site-navigation" className="main-navigation">
                       <ul id="primary-menu" className="menu nav-menu">
                         {navigation.map((item) => (
-                          <li
+                          <NavMenuItem
                             key={item.label}
-                            className={`menu-item${item.children ? ' menu-item-has-children' : ''}`}
-                            onMouseEnter={() => item.children && handleMouseEnter(item.label)}
-                            onMouseLeave={() => item.children && handleMouseLeave()}
-                          >
-                            <a href={item.href ?? '#'}>
-                              {item.label}
-                            </a>
-                            {item.children && openDropdown === item.label && (
-                              <ul className="sub-menu">
-                                {item.children.map((child) => (
-                                  <li key={child.label} className="menu-item">
-                                    <a href={child.href ?? '#'}>{child.label}</a>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </li>
+                            item={item}
+                            openDropdown={openDropdown}
+                            onMouseEnter={handleMouseEnter}
+                            onMouseLeave={handleMouseLeave}
+                          />
                         ))}
                       </ul>
                     </nav>
@@ -195,6 +184,64 @@ export default function Header() {
         </div>
       )}
     </>
+  );
+}
+
+/* ── Desktop nav item (supports 3 levels via recursion) ── */
+function NavMenuItem({
+  item,
+  openDropdown,
+  onMouseEnter,
+  onMouseLeave,
+}: {
+  item: NavItem;
+  openDropdown: string | null;
+  onMouseEnter: (label: string) => void;
+  onMouseLeave: () => void;
+}) {
+  const [openChild, setOpenChild] = useState<string | null>(null);
+  const childTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleChildEnter = (label: string) => {
+    if (childTimer.current) clearTimeout(childTimer.current);
+    setOpenChild(label);
+  };
+  const handleChildLeave = () => {
+    childTimer.current = setTimeout(() => setOpenChild(null), 150);
+  };
+
+  return (
+    <li
+      className={`menu-item${item.children ? ' menu-item-has-children' : ''}`}
+      onMouseEnter={() => item.children && onMouseEnter(item.label)}
+      onMouseLeave={() => item.children && onMouseLeave()}
+    >
+      <a href={item.href ?? '#'}>{item.label}</a>
+      {item.children && openDropdown === item.label && (
+        <ul className="sub-menu">
+          {item.children.map((child) => (
+            <li
+              key={child.label}
+              className={`menu-item${child.children ? ' menu-item-has-children' : ''}`}
+              style={{ position: 'relative' }}
+              onMouseEnter={() => child.children && handleChildEnter(child.label)}
+              onMouseLeave={() => child.children && handleChildLeave()}
+            >
+              <a href={child.href ?? '#'}>{child.label}</a>
+              {child.children && openChild === child.label && (
+                <ul className="sub-menu sub-menu-level-3">
+                  {child.children.map((grandchild) => (
+                    <li key={grandchild.label} className="menu-item">
+                      <a href={grandchild.href ?? '#'}>{grandchild.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }
 
