@@ -87,7 +87,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: '購物車',
-    href: 'https://gama-store.tw/cart/'
+    href: '/cart'
   },
   {
     label: '購物需知',
