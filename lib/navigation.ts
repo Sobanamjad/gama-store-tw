@@ -46,10 +46,10 @@ export const navigation: NavItem[] = [
       {
         label: 'GAMA 汽車/機車美容',
         children: [
-          { label: '紫爆 GAMA 翠光車漆保護水鍍膜', href: 'https://gama-store.tw/product/gama-%e8%bb%8a%e6%bc%86%e5%b0%88%e7%94%a8%e6%b0%b4%e9%8d%8d%e8%86%9c/' },
-          { label: '紫爆 GAMA 鋼圈專用鐵粉清潔劑', href: 'https://gama-store.tw/product/gama-%e7%b4%ab%e7%88%86%e8%bc%aa%e5%b0%88%e7%94%a8%e9%90%b5%e7%b2%89%e6%b8%85%e6%bd%94%e5%8a%91/' },
-          { label: '紫爆 GAMA 車漆專用鐵粉清潔劑', href: 'https://gama-store.tw/product/gama-%e7%b4%ab%e7%88%86%e8%bb%8a%e6%bc%86%e5%b0%88%e7%94%a8%e9%90%b5%e7%b2%89%e6%b8%85%e6%bd%94%e5%8a%91/' },
-          { label: 'GAMA 頂級玻璃鍍膜', href: 'https://gama-store.tw/product/gama%e9%a0%82%e7%b4%9a%e7%8e%bb%e7%92%83%e9%8d%8d%e8%86%9c/' },
+          { label: '紫爆 GAMA 翠光車漆保護水鍍膜', href: '/water-coating' },
+          { label: '紫爆 GAMA 鋼圈專用鐵粉清潔劑', href: '/wheel-cleaner' },
+          { label: '紫爆 GAMA 車漆專用鐵粉清潔劑', href: '/paint-cleaner' },
+          { label: 'GAMA 頂級玻璃鍍膜', href: '/glass-coating' },
         ]
       },
       {
