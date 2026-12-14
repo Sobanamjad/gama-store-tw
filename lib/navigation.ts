@@ -28,8 +28,8 @@ export const navigation: NavItem[] = [
       {
         label: 'GAMA 玻璃外貼膜方案',
         children: [
-          { label: 'GAMA 冰盾前檔外貼隔熱膜', href: 'https://gama-store.tw/product/gama-%E5%86%B0%E7%9B%BE%E5%89%8D%E6%AA%94%E5%A4%96%E8%B2%BC%E9%9A%94%E7%86%B1%E7%B7%9A%E4%B8%8A%E9%A0%90%E7%B4%84/' },
-          { label: 'GAMA 冰盾天窗外貼隔熱膜', href: 'https://gama-store.tw/product/gama-%e5%86%b0%e7%9b%be%e5%a4%96%e8%b2%bc%e9%9a%94%e7%86%b1%e7%b7%9a%e4%b8%8a%e9%a0%90%e7%b4%84/' },
+          { label: 'GAMA 冰盾前檔外貼隔熱膜', href: '/ice-shield-front' },
+          { label: 'GAMA 冰盾天窗外貼隔熱膜', href: '/ice-shield-sunroof' },
         ]
       },
       {
