@@ -55,8 +55,8 @@ export const navigation: NavItem[] = [
       {
         label: 'GAMA 汽車配件',
         children: [
-          { label: 'GAMA 特斯拉 Model Y/3 空氣濾網', href: 'https://gama-store.tw/product/gama-%e7%89%b9%e6%96%af%e6%8b%89-model-y-3-%e7%a9%ba%e6%b0%a3%e6%bf%be%e7%b6%b2/' },
-          { label: 'GAMA 特斯拉 Model Y 天窗伸縮遮陽簾', href: 'https://gama-store.tw/product/gama-%E7%89%B9%E6%96%AF%E6%8B%89-model-y-%E5%A4%A9%E7%AA%97%E4%BC%B8%E7%B8%AE%E9%81%AE%E9%99%BD%E7%B0%BE/' },
+          { label: 'GAMA 特斯拉 Model Y/3 空氣濾網', href: '/air-filter' },
+          { label: 'GAMA 特斯拉 Model Y 天窗伸縮遮陽簾', href: '/sunshade' },
         ]
       },
       {
