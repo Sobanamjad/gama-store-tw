@@ -35,7 +35,7 @@ export const navigation: NavItem[] = [
       {
         label: 'GAMA 車漆保護膜方案',
         children: [
-          { label: 'GAMA PPF S10 "犀牛皮" 車體包膜(預約施工)', href: 'https://gama-store.tw/product/gama-ppf-s10-%e7%8a%80%e7%89%9b%e7%9a%ae-%e8%bb%8a%e9%ab%94%e5%8c%85%e8%86%9c%e9%a0%90%e7%b4%84%e6%96%bd%e5%b7%a5/' },
+          { label: 'GAMA PPF S10 "犀牛皮" 車體包膜(預約施工)', href: '/ppf-s10' },
         ]
       },
     ]
