@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -59,7 +60,7 @@ export default function WaterCoatingPage() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamacma">GAMA 汽車/機車百貨</a></span>{' > '}
                               <span className="current-item">紫爆 GAMA 翠光車漆保護水鍍膜(3瓶免運費)</span>

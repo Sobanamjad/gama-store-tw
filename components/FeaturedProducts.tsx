@@ -1,5 +1,6 @@
 import { getProducts } from '@/lib/products';
 import ProductCard from './ProductCard';
+import Link from 'next/link';
 
 export default async function FeaturedProducts() {
   const products = await getProducts();
@@ -25,12 +26,12 @@ export default async function FeaturedProducts() {
 
       {/* Load more button */}
       <div className="text-center mt-10">
-        <a
+        <Link
           href="/"
           className="inline-block border border-gray-400 text-gray-700 text-sm font-semibold tracking-widest uppercase px-8 py-3 hover:bg-[#086abd] hover:border-[#086abd] hover:text-white transition-colors duration-200"
         >
           了解更多
-        </a>
+        </Link>
       </div>
     </section>
   );

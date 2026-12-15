@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Link from 'next/link';
 
 export const metadata = {
   title: '註冊 – GAMA線上商城',
@@ -20,7 +21,7 @@ export default function RegisterPage() {
               <div className="breadcrumb-wrap">
                 <div className="breadcrumbs">
                   <span>
-                    <a href="/" title="Go to GAMA線上商城.">GAMA線上商城</a>
+                    <Link href="/" title="Go to GAMA線上商城.">GAMA線上商城</Link>
                   </span>
                   {' > '}
                   <span>註冊</span>

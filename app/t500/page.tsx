@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -62,7 +63,7 @@ export default function T500Page() {
                           <ol className="flex-control-nav flex-control-thumbs">
                             {thumbs.map((thumb, i) => (
                               <li key={i}>
-                                <img
+                                <Image
                                   src={thumb}
                                   alt={`T500 image ${i + 1}`}
                                   width={100}
@@ -80,7 +81,7 @@ export default function T500Page() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamacma">GAMA 汽車/機車百貨</a></span>{' > '}
                               <span className="current-item">GAMA救車電池 T500 GAMA電池 GAMA 緊急啟動電源</span>

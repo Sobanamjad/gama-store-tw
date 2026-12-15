@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -50,7 +51,7 @@ export default function MGTXPage() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamawft">GAMA 汽車隔熱紙</a></span>{' > '}
                               <span className="current-item">GAMA MG車款天窗TX系列售價</span>

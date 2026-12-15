@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -59,7 +60,7 @@ export default function PPFS10Page() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamappf">GAMA 車漆保護膜</a></span>{' > '}
                               <span className="current-item">GAMA PPF S10 &ldquo;犀牛皮&rdquo; 車體包膜(預約施工)</span>

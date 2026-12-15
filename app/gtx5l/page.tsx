@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -9,7 +10,7 @@ export default function GTX5LPage() {
   const [activeImage, setActiveImage] = useState(0);
 
   const images = [
-    '/assets/images/5L-白_0-600x595.png',
+    '/assets/images/5l-white-600x595.png',
     '/assets/images/5lw-600x600.jpg',
     '/assets/images/5lw2-600x600.jpg',
     '/assets/images/5lw3-600x600.jpg',
@@ -17,7 +18,7 @@ export default function GTX5LPage() {
   ];
 
   const thumbs = [
-    '/assets/images/5L-白_0-100x100.png',
+    '/assets/images/5l-white-100x100.png',
     '/assets/images/5lw-100x100.jpg',
     '/assets/images/5lw2-100x100.jpg',
     '/assets/images/5lw3-100x100.jpg',
@@ -66,7 +67,7 @@ export default function GTX5LPage() {
                           <ol className="flex-control-nav flex-control-thumbs">
                             {thumbs.map((thumb, i) => (
                               <li key={i}>
-                                <img
+                                <Image
                                   src={thumb}
                                   alt={`GTX5L image ${i + 1}`}
                                   width={100}
@@ -84,7 +85,7 @@ export default function GTX5LPage() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamacma">GAMA 汽車/機車百貨</a></span>{' > '}
                               <span className="current-item">GAMA機車電池 GTX5L-BS 5號電池</span>

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -9,14 +10,14 @@ export default function GTX7BPage() {
   const [activeImage, setActiveImage] = useState(0);
 
   const images = [
-    '/assets/images/7B-白_0-600x602.png',
+    '/assets/images/7b-white-600x602.png',
     '/assets/images/7bw-600x600.jpg',
     '/assets/images/7bw2-600x600.jpg',
     '/assets/images/7bw4-600x600.jpg',
   ];
 
   const thumbs = [
-    '/assets/images/7B-白_0-100x100.png',
+    '/assets/images/7b-white-100x100.png',
     '/assets/images/7bw-100x100.jpg',
     '/assets/images/7bw2-100x100.jpg',
     '/assets/images/7bw4-100x100.jpg',
@@ -64,7 +65,7 @@ export default function GTX7BPage() {
                           <ol className="flex-control-nav flex-control-thumbs">
                             {thumbs.map((thumb, i) => (
                               <li key={i}>
-                                <img
+                                <Image
                                   src={thumb}
                                   alt={`GTX7B image ${i + 1}`}
                                   width={100}
@@ -82,7 +83,7 @@ export default function GTX7BPage() {
                         <div className="summary entry-summary">
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
-                              <span><a href="/">GAMA線上商城</a></span>{' > '}
+                              <span><Link href="/">GAMA線上商城</Link></span>{' > '}
                               <span><a href="/shop">Products</a></span>{' > '}
                               <span><a href="/product-category/gamacma">GAMA 汽車/機車百貨</a></span>{' > '}
                               <span className="current-item">機車電池7B全新GAMA電池GAMA機車電池 GTX7B-BS</span>

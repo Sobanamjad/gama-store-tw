@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -94,7 +95,7 @@ export default function ReservationPage() {
                           <div className="breadcrumb-wrap">
                             <div className="breadcrumbs">
                               <span>
-                                <a href="/">GAMA線上商城</a>
+                                <Link href="/">GAMA線上商城</Link>
                               </span>
                               {' > '}
                               <span>

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -41,7 +42,7 @@ export default function CartPage() {
 
               <div className="breadcrumb-wrap">
                 <div className="breadcrumbs">
-                  <span><a href="/">GAMA線上商城</a></span>
+                  <span><Link href="/">GAMA線上商城</Link></span>
                   {' > '}
                   <span className="current-item">購物車</span>
                 </div>
@@ -62,9 +63,9 @@ export default function CartPage() {
                                 Your cart is currently empty.
                               </p>
                               <p className="return-to-shop">
-                                <a className="button wc-backward" href="/">
+                                <Link className="button wc-backward" href="/">
                                   Return to shop
-                                </a>
+                                </Link>
                               </p>
                             </>
                           ) : (
