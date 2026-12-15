@@ -10,20 +10,24 @@ export async function getProducts(): Promise<Product[]> {
   'use cache';
   cacheTag('products');
 
-  const rows = await prisma.product.findMany({
-    orderBy: { createdAt: 'asc' },
-  });
+  try {
+    const rows = await prisma.product.findMany({
+      orderBy: { createdAt: 'asc' },
+    });
 
-  return rows.map((row) => ({
-    id: row.id,
-    name: row.name,
-    image: row.image,
-    price: row.price,
-    ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
-    ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
-    status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
-    category: row.category,
-  }));
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      image: row.image,
+      price: row.price,
+      ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
+      ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
+      status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
+      category: row.category,
+    }));
+  } catch {
+    return [];
+  }
 }
 
 /**
@@ -33,17 +37,21 @@ export async function getProductById(id: string): Promise<Product | null> {
   'use cache';
   cacheTag('products');
 
-  const row = await prisma.product.findUnique({ where: { id } });
-  if (!row) return null;
+  try {
+    const row = await prisma.product.findUnique({ where: { id } });
+    if (!row) return null;
 
-  return {
-    id: row.id,
-    name: row.name,
-    image: row.image,
-    price: row.price,
-    ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
-    ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
-    status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
-    category: row.category,
-  };
+    return {
+      id: row.id,
+      name: row.name,
+      image: row.image,
+      price: row.price,
+      ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
+      ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
+      status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
+      category: row.category,
+    };
+  } catch {
+    return null;
+  }
 }

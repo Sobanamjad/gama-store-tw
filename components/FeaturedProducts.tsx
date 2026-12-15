@@ -15,13 +15,17 @@ export default async function FeaturedProducts() {
 
       {/* 4-column product grid */}
       <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        {products.map((product, index) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            priority={index < 4}
-          />
-        ))}
+        {products.length > 0 ? (
+          products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              priority={index < 4}
+            />
+          ))
+        ) : (
+          <p className="col-span-4 text-center text-gray-400 py-12">產品即將上架，敬請期待。</p>
+        )}
       </div>
 
       {/* Load more button */}
