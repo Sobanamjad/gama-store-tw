@@ -15,24 +15,49 @@ export async function getProducts(): Promise<Product[]> {
       orderBy: { createdAt: 'asc' },
     });
 
-    return rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      image: row.image,
-      price: row.price,
-      ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
-      ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
-      status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
-      category: row.category,
-    }));
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    image: row.image,
+    price: row.price,
+    ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
+    ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
+    status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
+    category: row.category,
+    galleryImages: row.galleryImages,
+    descriptionHtml: row.descriptionHtml,
+  }));
   } catch {
     return [];
   }
 }
 
 /**
- * Fetch a single product by id.
+ * Fetch a single product by slug.
  */
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  try {
+    const row = await prisma.product.findUnique({ where: { slug } });
+    if (!row) return null;
+
+    return {
+      id: row.id,
+      name: row.name,
+      slug: row.slug,
+      image: row.image,
+      price: row.price,
+      ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
+      ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
+      status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
+      category: row.category,
+      galleryImages: row.galleryImages,
+      descriptionHtml: row.descriptionHtml,
+    };
+  } catch {
+    return null;
+  }
+}
 export async function getProductById(id: string): Promise<Product | null> {
   'use cache';
   cacheTag('products');
@@ -44,12 +69,15 @@ export async function getProductById(id: string): Promise<Product | null> {
     return {
       id: row.id,
       name: row.name,
+      slug: row.slug,
       image: row.image,
       price: row.price,
       ...(row.salePrice != null ? { salePrice: row.salePrice } : {}),
       ...(row.priceMax != null ? { priceMax: row.priceMax } : {}),
       status: row.status === 'out-of-stock' ? 'out-of-stock' : 'in-stock',
       category: row.category,
+      galleryImages: row.galleryImages,
+      descriptionHtml: row.descriptionHtml,
     };
   } catch {
     return null;

@@ -23,7 +23,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     <div className="group relative bg-white flex flex-col">
       {/* Image area */}
       <div className="relative overflow-hidden">
-        <a href="#" className="block">
+        <a href={`/products/${product.slug}`} className="block">
           {hasSale && (
             <span className="absolute top-2 right-2 z-10 bg-[#EB5A3E] text-white text-xs font-semibold px-2 py-1">
               Sale!
@@ -70,7 +70,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
       {/* Content area */}
       <div className="pt-5 px-0 pb-0 text-center flex flex-col flex-1">
-        <a href="#" className="block flex-1">
+        <a href={`/products/${product.slug}`} className="block flex-1">
           <h2 className="text-[13px] leading-snug text-gray-900 mb-2 min-h-[36px] hover:text-[#086abd] transition-colors">
             {product.name}
           </h2>
@@ -97,7 +97,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         {/* Button */}
         <div className="mt-auto">
           <a
-            href="#"
+            href={`/products/${product.slug}`}
             className="inline-block w-full bg-[#333333] text-white text-[11px] font-semibold tracking-wide uppercase py-1.5 px-3 hover:bg-[#086abd] transition-colors duration-200 rounded-sm"
           >
             {buttonText}

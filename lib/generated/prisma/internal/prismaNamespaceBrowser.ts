@@ -73,12 +73,15 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const ProductScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
   image: 'image',
   price: 'price',
   salePrice: 'salePrice',
   priceMax: 'priceMax',
   status: 'status',
   category: 'category',
+  galleryImages: 'galleryImages',
+  descriptionHtml: 'descriptionHtml',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
