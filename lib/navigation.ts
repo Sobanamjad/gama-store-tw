@@ -62,7 +62,7 @@ export const navigation: NavItem[] = [
       {
         label: 'GAMA 汽車救援電池',
         children: [
-          { label: 'GAMA救車電池 T500', href: 'https://gama-store.tw/product/gama%e6%95%91%e8%bb%8a%e9%9b%bb%e6%b1%a0-t500-gama%e9%9b%bb%e6%b1%a0-gama-%e7%b7%8a%e6%80%a5%e5%95%9f%e5%8b%95%e9%9b%bb%e6%ba%90/' },
+          { label: 'GAMA救車電池 T500', href: '/t500' },
           { label: 'GAMA救車電池 T400', href: 'https://gama-store.tw/product/gama%e6%95%91%e8%bb%8a%e9%9b%bb%e6%b1%a0t400-gama%e9%9b%bb%e6%b1%a0-gama%e7%b7%8a%e6%80%a5%e5%95%9f%e5%8b%95%e9%9b%bb%e6%ba%90/' },
         ]
       },
