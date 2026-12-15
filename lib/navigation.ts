@@ -63,15 +63,15 @@ export const navigation: NavItem[] = [
         label: 'GAMA 汽車救援電池',
         children: [
           { label: 'GAMA救車電池 T500', href: '/t500' },
-          { label: 'GAMA救車電池 T400', href: 'https://gama-store.tw/product/gama%e6%95%91%e8%bb%8a%e9%9b%bb%e6%b1%a0t400-gama%e9%9b%bb%e6%b1%a0-gama%e7%b7%8a%e6%80%a5%e5%95%9f%e5%8b%95%e9%9b%bb%e6%ba%90/' },
+          { label: 'GAMA救車電池 T400', href: '/t400' },
         ]
       },
       {
         label: 'GAMA 機車電池',
         children: [
-          { label: 'GAMA機車電池 GTX7A-BS7號電池', href: 'https://gama-store.tw/product/%e6%a1%83%e5%9c%92%e6%a9%9f%e8%bb%8a%e9%9b%bb%e6%b1%a07%e8%99%9f%e5%85%8d%e5%8a%a0%e6%b0%b4%e9%9b%bb%e6%b1%a0%e9%9b%bb%e7%93%b6%e5%85%a8%e6%96%b0gama%e9%9b%bb%e6%b1%a0gama%e6%a9%9f%e8%bb%8a/' },
-          { label: 'GAMA機車電池 GTX7B-BS7號電池', href: 'https://gama-store.tw/product/%e6%a9%9f%e8%bb%8a%e9%9b%bb%e6%b1%a07b%e5%85%a8%e6%96%b0gama%e9%9b%bb%e6%b1%a0gama%e6%a9%9f%e8%bb%8a%e9%9b%bb%e6%b1%a0-gtx7b-bs7%e8%99%9f%e9%9b%bb%e6%b1%a07%e8%99%9f%e9%9b%bb%e7%93%b6%e5%85%8d/' },
-          { label: 'GAMA機車電池 GTX5L-BS5號電池', href: 'https://gama-store.tw/product/%e5%8f%b0%e7%81%a3%e6%a9%9f%e8%bb%8a%e9%9b%bb%e6%b1%a05%e8%99%9fgama%e9%9b%bb%e6%b1%a0%e5%85%a8%e6%96%b0gama%e6%a9%9f%e8%bb%8a%e9%9b%bb%e6%b1%a0-gtx5l-bs%e6%a9%9f%e8%bb%8a5%e8%99%9f%e9%9b%bb%e6%b1%a05/' },
+          { label: 'GAMA機車電池 GTX7A-BS7號電池', href: '/gtx7a' },
+          { label: 'GAMA機車電池 GTX7B-BS7號電池', href: '/gtx7b' },
+          { label: 'GAMA機車電池 GTX5L-BS5號電池', href: '/gtx5l' },
         ]
       },
     ]
@@ -81,7 +81,7 @@ export const navigation: NavItem[] = [
     children: [
       { label: '註冊', href: '/register' },
       { label: '登入', href: '/login' },
-      { label: '聯絡我們', href: 'https://gama-store.tw/%e8%81%af%e7%b5%a1%e6%88%91%e5%80%91/' },
+      { label: '聯絡我們', href: '/contact' },
       { label: 'GAMA 電子保卡', href: 'https://gama-tw.com/login' },
     ]
   },
@@ -92,10 +92,10 @@ export const navigation: NavItem[] = [
   {
     label: '購物需知',
     children: [
-      { label: '付款方式', href: 'https://gama-store.tw/%e4%bb%98%e6%ac%be%e6%96%b9%e5%bc%8f/' },
-      { label: '運送方式', href: 'https://gama-store.tw/%e9%81%8b%e9%80%81%e6%96%b9%e5%bc%8f/' },
-      { label: '常見問題 FAQ', href: 'https://gama-store.tw/%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c-faq/' },
-      { label: '退換貨說明', href: 'https://gama-store.tw/%e9%80%80%e6%8f%9b%e8%b2%a8%e8%aa%aa%e6%98%8e/' },
+      { label: '付款方式', href: '/payment' },
+      { label: '運送方式', href: '/shipping' },
+      { label: '常見問題 FAQ', href: '/faq' },
+      { label: '退換貨說明', href: '/returns' },
     ]
   },
 ];
