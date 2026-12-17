@@ -28,6 +28,11 @@ img {
   height: auto;
 }
 
+/* Product gallery images - override max-width */
+.product-page-content .woocommerce-product-gallery__image img {
+  max-width: none !important;
+}
+
 /* Mobile menu styles - not in original CSS */
 .mobile-menu {
   position: fixed;
@@ -124,6 +129,12 @@ body.woocommerce-page .site-content {
   padding-top: 80px;
 }
 
+/* Remove container width constraint for product page */
+.product-page-content .container {
+  max-width: 1600px !important;
+  width: 100%;
+}
+
 /* thwepo form table — label/value columns */
 form.cart table.thwepo-extra-options td.label.leftside {
   padding: 8px 12px 8px 0;
@@ -197,20 +208,45 @@ form.cart div.quantity input.qty {
 .product-page-content #content div.product div.images {
   width: 40%;
   float: left;
+  overflow: visible;
+  max-width: none;
+}
+.product-page-content .woocommerce-product-gallery {
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.product-page-content #content div.product .product-detail-wrapper {
+  overflow: visible;
+  max-width: none;
 }
 .product-page-content #content div.product div.summary {
   width: 56%;
 }
 
 /* Gallery: main image fills its container */
+.product-page-content .woocommerce-product-gallery .flex-viewport {
+  overflow: visible;
+  width: 100%;
+}
+.product-page-content .woocommerce-product-gallery__wrapper {
+  width: 100%;
+  overflow: visible;
+}
 .product-page-content .woocommerce-product-gallery__image {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .product-page-content .woocommerce-product-gallery__image img {
-  width: 100%;
+  width: auto;
   height: auto;
   display: block;
+  max-width: 100%;
+  max-height: 600px;
 }
 
 /* Thumbnail strip */

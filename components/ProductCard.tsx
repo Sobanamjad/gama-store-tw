@@ -32,8 +32,8 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <Image
             src={product.image}
             alt={product.name}
-            width={250}
-            height={188}
+            width={400}
+            height={400}
             priority={priority}
             className="w-full h-auto object-cover"
           />

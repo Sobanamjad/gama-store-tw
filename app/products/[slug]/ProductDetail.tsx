@@ -41,11 +41,12 @@ export default function ProductDetail({ product }: { product: Product }) {
                               <Image
                                 src={allImages[activeImage]}
                                 alt={product.name}
-                                width={600}
-                                height={600}
+                                width={0}
+                                height={0}
+                                sizes="100vw"
                                 className="wp-post-image"
                                 priority
-                                style={{ width: '100%', height: 'auto' }}
+                                style={{ width: 'auto', height: 'auto', maxWidth: '100%' }}
                               />
                             </div>
                           </figure>
@@ -57,8 +58,8 @@ export default function ProductDetail({ product }: { product: Product }) {
                                 <Image
                                   src={src}
                                   alt={`${product.name} ${i + 1}`}
-                                  width={100}
-                                  height={100}
+                                  width={150}
+                                  height={0}
                                   className={i === activeImage ? 'flex-active' : ''}
                                   style={{ cursor: 'pointer' }}
                                   onClick={() => setActiveImage(i)}
