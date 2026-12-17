@@ -100,11 +100,23 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           </div>
         </a>
 
-        {/* Button */}
-        <div className="mt-auto">
+        {/* Button - using WooCommerce button style */}
+        <div className="mt-auto pt-3 button-cart_button_four">
           <a
             href={`/products/${product.slug}`}
-            className="inline-block w-full bg-[#333333] text-white text-[11px] font-semibold tracking-wide uppercase py-1.5 px-3 hover:bg-[#086abd] transition-colors duration-200 rounded-sm"
+            className="button add_to_cart_button product_type_variable"
+            style={{
+              display: 'block',
+              width: '100%',
+              backgroundColor: '#333333',
+              color: '#ffffff',
+              padding: '10px 15px',
+              fontSize: '12px',
+              fontWeight: '600',
+              textAlign: 'center',
+              textDecoration: 'none',
+              borderRadius: '0'
+            }}
           >
             {buttonText}
           </a>
