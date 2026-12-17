@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Header from '@/components/Header';
+import StandardHeader from '@/components/StandardHeader';
 import Footer from '@/components/Footer';
 
 export default function GTX5LPage() {
@@ -32,7 +32,7 @@ export default function GTX5LPage() {
 
   return (
     <>
-      <Header />
+      <StandardHeader />
       <div id="page" className="site product-page-content">
         <a className="skip-link screen-reader-text" href="#content">Skip to content</a>
         <div id="content" className="site-content">

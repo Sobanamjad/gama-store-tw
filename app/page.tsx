@@ -1,4 +1,4 @@
-import Header from '@/components/Header';
+import HomeHeader from '@/components/HomeHeader';
 import Hero from '@/components/Hero';
 import FeaturedProducts from '@/components/FeaturedProducts';
 import Footer from '@/components/Footer';
@@ -13,7 +13,7 @@ export default function Home() {
 
         {/* Hero section with header overlaid on top (transparent header effect) */}
         <div className="relative">
-          <Header />
+          <HomeHeader />
           <Hero />
         </div>
 

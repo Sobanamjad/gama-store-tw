@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getProductBySlug } from '@/lib/products';
-import Header from '@/components/Header';
+import StandardHeader from '@/components/StandardHeader';
 import Footer from '@/components/Footer';
 import ProductDetail from './ProductDetail';
 
@@ -18,7 +18,7 @@ export default async function ProductPage({
 
   return (
     <>
-      <Header />
+      <StandardHeader />
       <ProductDetail product={product} />
       <Footer />
     </>

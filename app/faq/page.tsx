@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Header from '@/components/Header';
+import StandardHeader from '@/components/StandardHeader';
 import Footer from '@/components/Footer';
 
 const faqs = [
@@ -27,7 +27,7 @@ export default function FAQPage() {
 
   return (
     <>
-      <Header />
+      <StandardHeader />
       <div id="page" className="site">
         <a className="skip-link screen-reader-text" href="#content">Skip to content</a>
         <div id="content" className="site-content">
