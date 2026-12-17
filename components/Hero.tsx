@@ -56,37 +56,7 @@ export default function Hero() {
         </div>
       ))}
 
-      {/* Prev arrow */}
-      <button
-        onClick={prev}
-        aria-label="Previous"
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black/40 hover:bg-black/70 text-white transition-colors"
-      >
-        <i className="fas fa-chevron-left text-xs" />
-      </button>
 
-      {/* Next arrow */}
-      <button
-        onClick={next}
-        aria-label="Next"
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black/40 hover:bg-black/70 text-white transition-colors"
-      >
-        <i className="fas fa-chevron-right text-xs" />
-      </button>
-
-      {/* Dot indicators */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-        {heroSlides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            aria-label={`Slide ${i + 1}`}
-            className={`w-2 h-2 rounded-full transition-all ${
-              i === current ? 'bg-white scale-125' : 'bg-white/50'
-            }`}
-          />
-        ))}
-      </div>
     </div>
   );
 }
