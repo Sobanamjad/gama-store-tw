@@ -27,7 +27,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/assets/colorbox.css" />
         <link rel="stylesheet" href="/assets/yith-quick-view.css" />
         <link rel="stylesheet" href="/assets/jquery.selectBox.css" />
-        <link rel="stylesheet" href="/assets/font-awesome.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/js/font-awesome.min.js" defer></script>
         <link rel="stylesheet" href="/assets/prettyPhoto.css" />
         <link rel="stylesheet" href="/assets/style(1).css" />
         <link rel="stylesheet" href="/assets/style(2).css" />
