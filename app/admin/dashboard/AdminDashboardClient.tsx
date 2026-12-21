@@ -123,8 +123,9 @@ export default function AdminDashboardClient({ user, stats, recentProducts }: Pr
           </h2>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {[
-              { label: '🛍️ View Store',    href: '/',               bg: '#086abd' },
-              { label: '📦 All Products',  href: '/admin/products', bg: '#37474f' },
+              { label: '🛍️ View Store',    href: '/',                 bg: '#086abd' },
+              { label: '📦 All Products',  href: '/admin/products',   bg: '#37474f' },
+              { label: '🔗 Navigation',    href: '/admin/navigation', bg: '#7b1fa2' },
             ].map((btn) => (
               <Link key={btn.label} href={btn.href} style={{
                 padding: '10px 20px',

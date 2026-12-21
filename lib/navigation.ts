@@ -1,6 +1,8 @@
 import { NavItem } from './types';
+import { prisma } from './prisma';
 
-export const navigation: NavItem[] = [
+// Hardcoded navigation as fallback (will be replaced with database)
+export const fallbackNavigation: NavItem[] = [
   {
     label: 'GAMA 官網首頁',
     href: 'https://www.gama.tw/'
@@ -99,3 +101,40 @@ export const navigation: NavItem[] = [
     ]
   },
 ];
+
+// Export navigation for now - will be dynamic in the future
+export const navigation = fallbackNavigation;
+
+// Function to fetch navigation from database (for admin panel)
+export async function getNavigationFromDB(): Promise<NavItem[]> {
+  const items = await prisma.navigationItem.findMany({
+    orderBy: { order: 'asc' },
+  });
+
+  // Build tree structure
+  const itemMap = new Map(items.map((item) => [item.id, { ...item, children: [] as NavItem[] }]));
+  const rootItems: NavItem[] = [];
+
+  for (const item of items) {
+    const navItem = itemMap.get(item.id)!;
+    if (item.parentId) {
+      const parent = itemMap.get(item.parentId);
+      if (parent) {
+        parent.children = parent.children || [];
+        parent.children.push({
+          label: navItem.label,
+          href: navItem.href || undefined,
+          children: navItem.children,
+        });
+      }
+    } else {
+      rootItems.push({
+        label: navItem.label,
+        href: navItem.href || undefined,
+        children: navItem.children,
+      });
+    }
+  }
+
+  return rootItems;
+}

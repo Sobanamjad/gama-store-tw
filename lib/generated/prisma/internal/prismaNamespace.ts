@@ -398,7 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Product: 'Product',
-  AdminUser: 'AdminUser'
+  AdminUser: 'AdminUser',
+  NavigationItem: 'NavigationItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "adminUser"
+    modelProps: "product" | "adminUser" | "navigationItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +567,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NavigationItem: {
+      payload: Prisma.$NavigationItemPayload<ExtArgs>
+      fields: Prisma.NavigationItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NavigationItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NavigationItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        findFirst: {
+          args: Prisma.NavigationItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NavigationItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        findMany: {
+          args: Prisma.NavigationItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>[]
+        }
+        create: {
+          args: Prisma.NavigationItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        createMany: {
+          args: Prisma.NavigationItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NavigationItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>[]
+        }
+        delete: {
+          args: Prisma.NavigationItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        update: {
+          args: Prisma.NavigationItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.NavigationItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NavigationItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NavigationItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.NavigationItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationItemPayload>
+        }
+        aggregate: {
+          args: Prisma.NavigationItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNavigationItem>
+        }
+        groupBy: {
+          args: Prisma.NavigationItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NavigationItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -633,6 +708,19 @@ export const AdminUserScalarFieldEnum = {
 } as const
 
 export type AdminUserScalarFieldEnum = (typeof AdminUserScalarFieldEnum)[keyof typeof AdminUserScalarFieldEnum]
+
+
+export const NavigationItemScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  href: 'href',
+  parentId: 'parentId',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationItemScalarFieldEnum = (typeof NavigationItemScalarFieldEnum)[keyof typeof NavigationItemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -873,6 +961,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   adminUser?: Prisma.AdminUserOmit
+  navigationItem?: Prisma.NavigationItemOmit
 }
 
 /* Types for Logging */

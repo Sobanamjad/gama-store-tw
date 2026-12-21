@@ -10,4 +10,5 @@
  */
 export type * from './models/Product'
 export type * from './models/AdminUser'
+export type * from './models/NavigationItem'
 export type * from './commonInputTypes'

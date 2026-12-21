@@ -27,3 +27,8 @@ export type Product = Prisma.ProductModel
  * 
  */
 export type AdminUser = Prisma.AdminUserModel
+/**
+ * Model NavigationItem
+ * 
+ */
+export type NavigationItem = Prisma.NavigationItemModel

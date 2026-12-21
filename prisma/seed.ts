@@ -1,7 +1,11 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../lib/generated/prisma/client';
+import 'dotenv/config';
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+const DATABASE_URL = process.env.DATABASE_URL;
+console.log('DATABASE_URL:', DATABASE_URL);
+
+const adapter = new PrismaPg({ connectionString: DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 const productsData = [
@@ -1016,13 +1020,130 @@ const productsData = [
   },
 ];
 
+const navigationData = [
+  { label: 'GAMA 官網首頁', href: 'https://www.gama.tw/', order: 0 },
+  { label: 'GAMA 商城', href: '/', order: 1 },
+  { label: 'GAMA方案', order: 2 },
+  { label: 'GAMA 汽車/機車百貨', order: 3 },
+  { label: 'GAMA 會員', order: 4 },
+  { label: '購物車', href: '/cart', order: 5 },
+  { label: '購物需知', order: 6 },
+];
+
 async function main() {
-  console.log('Seeding products...');
-  await prisma.product.deleteMany();
-  for (const data of productsData) {
-    await prisma.product.create({ data });
+  console.log('Seeding navigation...');
+  await prisma.navigationItem.deleteMany();
+
+  // Create top-level items
+  const topItems = await Promise.all(
+    navigationData.map((item) =>
+      prisma.navigationItem.create({
+        data: {
+          label: item.label,
+          href: item.href,
+          order: item.order,
+        },
+      })
+    )
+  );
+
+  // Map labels to IDs for easier reference
+  const itemMap = new Map(topItems.map((item) => [item.label, item.id]));
+
+  // Add children for "GAMA方案"
+  const gamaPlanId = itemMap.get('GAMA方案');
+  if (gamaPlanId) {
+    const children1 = await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA 隔熱紙方案', parentId: gamaPlanId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 玻璃外貼膜方案', parentId: gamaPlanId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 車漆保護膜方案', parentId: gamaPlanId, order: 2 } }),
+    ]);
+
+    const heatFilmId = children1[0].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA TESLA 特斯拉專屬C系列隔熱紙優惠專案', href: '/tesla-c-series', parentId: heatFilmId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 線上預約方案', href: '/reservation', parentId: heatFilmId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 一般車款C系列專案', href: '/c-series', parentId: heatFilmId, order: 2 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA TESLA 2026 早鳥線上預約', href: '/tesla-2026', parentId: heatFilmId, order: 3 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 納智捷n7專案', href: '/n7', parentId: heatFilmId, order: 4 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA MG全系列隔熱紙 2026 線上預約方案', href: '/mg', parentId: heatFilmId, order: 5 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA MG車款天窗TX系列售價', href: '/mg-tx', parentId: heatFilmId, order: 6 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA KIA EV6全系列隔熱紙 2026 線上預約方案', href: '/kia-ev6', parentId: heatFilmId, order: 7 } }),
+    ]);
+
+    const glassId = children1[1].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA 冰盾前檔外貼隔熱膜', href: '/ice-shield-front', parentId: glassId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 冰盾天窗外貼隔熱膜', href: '/ice-shield-sunroof', parentId: glassId, order: 1 } }),
+    ]);
+
+    const ppfId = children1[2].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA PPF S10 "犀牛皮" 車體包膜(預約施工)', href: '/ppf-s10', parentId: ppfId, order: 0 } }),
+    ]);
   }
-  console.log(`✅ Seeded ${productsData.length} products`);
+
+  // Add children for "GAMA 汽車/機車百貨"
+  const martId = itemMap.get('GAMA 汽車/機車百貨');
+  if (martId) {
+    const children2 = await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA 汽車/機車美容', parentId: martId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 汽車配件', parentId: martId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 汽車救援電池', parentId: martId, order: 2 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 機車電池', parentId: martId, order: 3 } }),
+    ]);
+
+    const beautyId = children2[0].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: '紫爆 GAMA 翠光車漆保護水鍍膜', href: '/water-coating', parentId: beautyId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: '紫爆 GAMA 鋼圈專用鐵粉清潔劑', href: '/wheel-cleaner', parentId: beautyId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: '紫爆 GAMA 車漆專用鐵粉清潔劑', href: '/paint-cleaner', parentId: beautyId, order: 2 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 頂級玻璃鍍膜', href: '/glass-coating', parentId: beautyId, order: 3 } }),
+    ]);
+
+    const partsId = children2[1].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA 特斯拉 Model Y/3 空氣濾網', href: '/air-filter', parentId: partsId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 特斯拉 Model Y 天窗伸縮遮陽簾', href: '/sunshade', parentId: partsId, order: 1 } }),
+    ]);
+
+    const carBatteryId = children2[2].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA救車電池 T500', href: '/t500', parentId: carBatteryId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA救車電池 T400', href: '/t400', parentId: carBatteryId, order: 1 } }),
+    ]);
+
+    const motoBatteryId = children2[3].id;
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: 'GAMA機車電池 GTX7A-BS7號電池', href: '/gtx7a', parentId: motoBatteryId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA機車電池 GTX7B-BS7號電池', href: '/gtx7b', parentId: motoBatteryId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA機車電池 GTX5L-BS5號電池', href: '/gtx5l', parentId: motoBatteryId, order: 2 } }),
+    ]);
+  }
+
+  // Add children for "GAMA 會員"
+  const memberId = itemMap.get('GAMA 會員');
+  if (memberId) {
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: '註冊', href: '/register', parentId: memberId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: '登入', href: '/login', parentId: memberId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: '聯絡我們', href: '/contact', parentId: memberId, order: 2 } }),
+      prisma.navigationItem.create({ data: { label: 'GAMA 電子保卡', href: 'https://gama-tw.com/login', parentId: memberId, order: 3 } }),
+    ]);
+  }
+
+  // Add children for "購物需知"
+  const shoppingId = itemMap.get('購物需知');
+  if (shoppingId) {
+    await Promise.all([
+      prisma.navigationItem.create({ data: { label: '付款方式', href: '/payment', parentId: shoppingId, order: 0 } }),
+      prisma.navigationItem.create({ data: { label: '運送方式', href: '/shipping', parentId: shoppingId, order: 1 } }),
+      prisma.navigationItem.create({ data: { label: '常見問題 FAQ', href: '/faq', parentId: shoppingId, order: 2 } }),
+      prisma.navigationItem.create({ data: { label: '退換貨說明', href: '/returns', parentId: shoppingId, order: 3 } }),
+    ]);
+  }
+
+  console.log(`✅ Seeded navigation items`);
 }
 
 main()

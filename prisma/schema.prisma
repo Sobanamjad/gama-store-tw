@@ -30,3 +30,15 @@ model AdminUser {
   name      String
   createdAt DateTime @default(now())
 }
+
+model NavigationItem {
+  id        String   @id @default(cuid())
+  label     String
+  href      String?
+  parentId  String?
+  order     Int      @default(0)
+  parent    NavigationItem? @relation("NavigationHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  NavigationItem[] @relation("NavigationHierarchy")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
