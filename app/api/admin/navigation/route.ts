@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
 
 export async function GET() {
   try {
@@ -9,6 +8,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const { prisma } = await import('@/lib/prisma');
     const items = await prisma.navigationItem.findMany({
       orderBy: { order: 'asc' },
     });
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { label, href, parentId, order } = body;
 
+    const { prisma } = await import('@/lib/prisma');
     const item = await prisma.navigationItem.create({
       data: {
         label,
@@ -56,6 +57,7 @@ export async function PUT(request: Request) {
     const body = await request.json();
     const { id, label, href, parentId, order } = body;
 
+    const { prisma } = await import('@/lib/prisma');
     const item = await prisma.navigationItem.update({
       where: { id },
       data: {
@@ -87,6 +89,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: 'ID is required' }, { status: 400 });
     }
 
+    const { prisma } = await import('@/lib/prisma');
     await prisma.navigationItem.delete({
       where: { id },
     });

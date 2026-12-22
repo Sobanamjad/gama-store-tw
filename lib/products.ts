@@ -1,5 +1,4 @@
 import { cacheTag } from 'next/cache';
-import { prisma } from './prisma';
 import { Product } from './types';
 
 /**
@@ -11,6 +10,7 @@ export async function getProducts(): Promise<Product[]> {
   cacheTag('products');
 
   try {
+    const { prisma } = await import('./prisma');
     const rows = await prisma.product.findMany({
       orderBy: { createdAt: 'asc' },
     });
@@ -38,6 +38,7 @@ export async function getProducts(): Promise<Product[]> {
  */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
+    const { prisma } = await import('./prisma');
     const row = await prisma.product.findUnique({ where: { slug } });
     if (!row) return null;
 
@@ -63,6 +64,7 @@ export async function getProductById(id: string): Promise<Product | null> {
   cacheTag('products');
 
   try {
+    const { prisma } = await import('./prisma');
     const row = await prisma.product.findUnique({ where: { id } });
     if (!row) return null;
 

@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  serverExternalPackages: ['pg', 'pg-native'],
   turbopack: {
     rules: {
       "*.css": {

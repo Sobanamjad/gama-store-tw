@@ -1,6 +1,5 @@
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
-import { prisma } from '@/lib/prisma';
 import AdminDashboardClient from './AdminDashboardClient';
 
 export const instant = false;
@@ -9,6 +8,7 @@ export default async function DashboardPage() {
   const session = await auth();
   if (!session) redirect('/admin/login');
 
+  const { prisma } = await import('@/lib/prisma');
   const [totalProducts, totalCategories, recentProducts] = await Promise.all([
     prisma.product.count(),
     prisma.product.groupBy({ by: ['category'] }).then((r) => r.length),

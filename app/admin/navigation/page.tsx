@@ -43,7 +43,9 @@ export default function NavigationAdminPage() {
       const res = await fetch('/api/admin/navigation');
       const data = await res.json();
       // Build tree structure
-      const itemMap = new Map(data.map((item: NavigationItem) => [item.id, { ...item, children: [] }]));
+      const itemMap = new Map<string, NavigationItem>(
+        data.map((item: NavigationItem) => [item.id, { ...item, children: [] }])
+      );
       const rootItems: NavigationItem[] = [];
 
       for (const item of data) {

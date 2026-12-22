@@ -6,6 +6,9 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
+  if (typeof window !== 'undefined') {
+    throw new Error('PrismaClient cannot be used on the client side');
+  }
   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
   return new PrismaClient({ adapter });
 }
