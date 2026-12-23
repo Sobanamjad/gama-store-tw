@@ -43,10 +43,10 @@ export default function FooterAdminPage() {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/footer');
-      const data: FooterItem[] = await res.json();
-      setItems(data);
+      const data = await res.json();
+      setItems(Array.isArray(data) ? data : []);
     } catch {
-      /* ignore */
+      setItems([]);
     } finally {
       setLoading(false);
     }
