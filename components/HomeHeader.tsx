@@ -1,11 +1,28 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { navigation } from '@/lib/navigation';
+import { fallbackNavigation } from '@/lib/navigation';
 import type { NavItem } from '@/lib/types';
+
+interface NavTreeItem {
+  id: string;
+  label: string;
+  href: string | null;
+  parentId: string | null;
+  order: number;
+  children: NavTreeItem[];
+}
+
+function treeToNavItem(item: NavTreeItem): NavItem {
+  return {
+    label: item.label,
+    href: item.href ?? undefined,
+    children: item.children.length > 0 ? item.children.map(treeToNavItem) : undefined,
+  };
+}
 
 export default function HomeHeader() {
   const router = useRouter();
@@ -13,6 +30,18 @@ export default function HomeHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [navigation, setNavigation] = useState<NavItem[]>(fallbackNavigation);
+
+  useEffect(() => {
+    fetch('/api/nav')
+      .then((r) => r.json())
+      .then((data: NavTreeItem[]) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setNavigation(data.map(treeToNavItem));
+        }
+      })
+      .catch(() => {/* keep fallback */});
+  }, []);
 
   const handleMouseEnter = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);

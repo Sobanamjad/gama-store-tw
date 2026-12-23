@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import fs from 'fs';
+import path from 'path';
 
 export async function GET() {
   try {
@@ -39,6 +41,37 @@ export async function POST(request: Request) {
         order: order || 0,
       },
     });
+
+    // Auto-create a placeholder page for new internal routes
+    if (href && href.startsWith('/') && href.length > 1) {
+      const slug = href.replace(/^\//, '').split('/')[0];
+      if (slug) {
+        const appDir = path.join(process.cwd(), 'app');
+        const pageDir = path.join(appDir, slug);
+        const pagePath = path.join(pageDir, 'page.tsx');
+        if (!fs.existsSync(pagePath)) {
+          fs.mkdirSync(pageDir, { recursive: true });
+          const pageContent = `import Header from '@/components/StandardHeader';
+import Footer from '@/components/Footer';
+
+export default function Page() {
+  return (
+    <>
+      <Header />
+      <div style={{ padding: '120px 32px', textAlign: 'center' }}>
+        <h1>Coming Soon</h1>
+        <p>This page is under construction.</p>
+      </div>
+      <Footer />
+    </>
+  );
+}
+`;
+          fs.writeFileSync(pagePath, pageContent, 'utf-8');
+          console.log('Auto-created page:', pagePath);
+        }
+      }
+    }
 
     return NextResponse.json(item);
   } catch (error) {

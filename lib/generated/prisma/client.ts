@@ -56,3 +56,8 @@ export type AdminUser = Prisma.AdminUserModel
  * 
  */
 export type NavigationItem = Prisma.NavigationItemModel
+/**
+ * Model FooterItem
+ * 
+ */
+export type FooterItem = Prisma.FooterItemModel

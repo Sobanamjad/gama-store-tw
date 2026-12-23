@@ -399,7 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Product: 'Product',
   AdminUser: 'AdminUser',
-  NavigationItem: 'NavigationItem'
+  NavigationItem: 'NavigationItem',
+  FooterItem: 'FooterItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "adminUser" | "navigationItem"
+    modelProps: "product" | "adminUser" | "navigationItem" | "footerItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FooterItem: {
+      payload: Prisma.$FooterItemPayload<ExtArgs>
+      fields: Prisma.FooterItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FooterItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FooterItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        findFirst: {
+          args: Prisma.FooterItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FooterItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        findMany: {
+          args: Prisma.FooterItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>[]
+        }
+        create: {
+          args: Prisma.FooterItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        createMany: {
+          args: Prisma.FooterItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FooterItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>[]
+        }
+        delete: {
+          args: Prisma.FooterItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        update: {
+          args: Prisma.FooterItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.FooterItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FooterItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FooterItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.FooterItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FooterItemPayload>
+        }
+        aggregate: {
+          args: Prisma.FooterItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFooterItem>
+        }
+        groupBy: {
+          args: Prisma.FooterItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FooterItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FooterItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FooterItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -721,6 +796,19 @@ export const NavigationItemScalarFieldEnum = {
 } as const
 
 export type NavigationItemScalarFieldEnum = (typeof NavigationItemScalarFieldEnum)[keyof typeof NavigationItemScalarFieldEnum]
+
+
+export const FooterItemScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  href: 'href',
+  column: 'column',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FooterItemScalarFieldEnum = (typeof FooterItemScalarFieldEnum)[keyof typeof FooterItemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -962,6 +1050,7 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   adminUser?: Prisma.AdminUserOmit
   navigationItem?: Prisma.NavigationItemOmit
+  footerItem?: Prisma.FooterItemOmit
 }
 
 /* Types for Logging */

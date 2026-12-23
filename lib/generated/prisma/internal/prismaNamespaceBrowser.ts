@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Product: 'Product',
   AdminUser: 'AdminUser',
-  NavigationItem: 'NavigationItem'
+  NavigationItem: 'NavigationItem',
+  FooterItem: 'FooterItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -113,6 +114,19 @@ export const NavigationItemScalarFieldEnum = {
 } as const
 
 export type NavigationItemScalarFieldEnum = (typeof NavigationItemScalarFieldEnum)[keyof typeof NavigationItemScalarFieldEnum]
+
+
+export const FooterItemScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  href: 'href',
+  column: 'column',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FooterItemScalarFieldEnum = (typeof FooterItemScalarFieldEnum)[keyof typeof FooterItemScalarFieldEnum]
 
 
 export const SortOrder = {
