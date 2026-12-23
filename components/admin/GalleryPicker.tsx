@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { IconImage, IconSearch } from './Icons';
 
 interface Props {
   value: string[];
@@ -12,7 +13,10 @@ export default function GalleryPicker({ value, onChange }: Props) {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
   const modalRef = useRef<HTMLDivElement>(null);
+  const fileRef  = useRef<HTMLInputElement>(null);
 
   const fetchImages = async () => {
     if (images.length > 0) return;
@@ -29,7 +33,29 @@ export default function GalleryPicker({ value, onChange }: Props) {
     fetchImages();
     setSelected([...value]);
     setSearch('');
+    setUploadError('');
     setOpen(true);
+  };
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setUploadError('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) { setUploadError(data.error || 'Upload failed'); return; }
+      setImages(prev => [...prev, data.path].sort());
+      setSelected(prev => [...prev, data.path]);
+    } catch {
+      setUploadError('Network error');
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = '';
+    }
   };
 
   const toggleImage = (img: string) => {
@@ -121,17 +147,36 @@ export default function GalleryPicker({ value, onChange }: Props) {
               <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#999' }}>✕</button>
             </div>
 
-            {/* Search */}
-            <div style={{ padding: '12px 20px', borderBottom: '1px solid #f0f0f0' }}>
-              <input
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                placeholder="Search images..."
-                autoFocus
-                style={{ width: '100%', padding: '8px 12px', border: '1px solid #ddd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }}
-              />
-              <div style={{ fontSize: 12, color: '#aaa', marginTop: 6 }}>{filtered.length} images — click to select/deselect</div>
+            {/* Search + Upload */}
+            <div style={{ padding: '12px 20px', borderBottom: '1px solid #f0f0f0', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ flex: 1, minWidth: 180, position: 'relative' }}>
+                <span style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#aaa', pointerEvents: 'none' }}>
+                  <IconSearch size={13} />
+                </span>
+                <input
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  placeholder="Search images..."
+                  autoFocus
+                  style={{ width: '100%', padding: '8px 12px 8px 32px', border: '1px solid #ddd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }}
+                />
+              </div>
+              <div>
+                <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" style={{ display: 'none' }} onChange={handleUpload} />
+                <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', background: uploading ? '#90a4ae' : '#2e7d32', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: uploading ? 'not-allowed' : 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                  <IconImage size={13} />
+                  {uploading ? 'Uploading...' : 'Upload New'}
+                </button>
+              </div>
+              <span style={{ fontSize: 12, color: '#aaa' }}>{filtered.length} images</span>
             </div>
+
+            {uploadError && (
+              <div style={{ margin: '8px 20px 0', padding: '8px 12px', background: '#fff0f0', border: '1px solid #ffcdd2', borderRadius: 6, color: '#c62828', fontSize: 13 }}>
+                {uploadError}
+              </div>
+            )}
 
             {/* Grid */}
             <div style={{ flex: 1, overflowY: 'auto', padding: 16 }}>

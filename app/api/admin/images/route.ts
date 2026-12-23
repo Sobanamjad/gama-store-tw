@@ -1,22 +1,15 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import fs from 'fs';
-import path from 'path';
+
+// Static list generated at build time — works on Vercel too
+// To add new images: upload to public/assets/images and redeploy
+import imageManifest from '@/lib/image-manifest.json';
 
 export async function GET() {
   try {
     const session = await auth();
     if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const imagesDir = path.join(process.cwd(), 'public', 'assets', 'images');
-    const files = fs.readdirSync(imagesDir);
-
-    const images = files
-      .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f))
-      .sort()
-      .map(f => `/assets/images/${f}`);
-
-    return NextResponse.json(images);
+    return NextResponse.json(imageManifest);
   } catch (error) {
     console.error('Images GET error:', error);
     return NextResponse.json({ error: 'Failed' }, { status: 500 });

@@ -23,6 +23,7 @@
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/formidable": "^3.5.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

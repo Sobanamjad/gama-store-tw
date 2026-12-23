@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ImagePicker from '@/components/admin/ImagePicker';
 import GalleryPicker from '@/components/admin/GalleryPicker';
+import { IconLogout, IconUser, IconPlus, IconEdit, IconTrash, IconArrowLeft, IconSearch, IconInfo } from '@/components/admin/Icons';
 
 interface Product {
   id: string;
@@ -140,10 +141,12 @@ export default function AdminProductsPage() {
           <span style={{ color: '#999', fontSize: 13 }}>Admin Panel › Products</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontSize: 14, color: '#444' }}>👋 {user?.name ?? user?.email}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: '#444' }}>
+            <IconUser size={15}/><span>{user?.name ?? user?.email}</span>
+          </div>
           <button onClick={() => signOut({ callbackUrl: '/admin/login' })}
-            style={{ padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>
-            Logout
+            style={{ display:'flex', alignItems:'center', gap:6, padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>
+            <IconLogout size={14}/> Logout
           </button>
         </div>
       </nav>
@@ -156,12 +159,12 @@ export default function AdminProductsPage() {
             <p style={{ color: '#888', fontSize: 13, margin: '4px 0 0' }}>{products.length} total products</p>
           </div>
           <div style={{ display: 'flex', gap: 12 }}>
-            <Link href="/admin/dashboard" style={{ padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none' }}>
-              ← Dashboard
+            <Link href="/admin/dashboard" style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none' }}>
+              <IconArrowLeft size={14}/> Dashboard
             </Link>
             <button onClick={openCreate}
-              style={{ padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
-              + New Product
+              style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+              <IconPlus size={14}/> New Product
             </button>
           </div>
         </div>
@@ -226,12 +229,12 @@ export default function AdminProductsPage() {
                       <td style={{ padding: '12px 16px' }}>
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button onClick={() => openEdit(p)}
-                            style={{ padding: '5px 12px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500 }}>
-                            Edit
+                            style={{ display:'flex', alignItems:'center', gap:4, padding: '5px 12px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500 }}>
+                            <IconEdit size={12}/> Edit
                           </button>
                           <button onClick={() => handleDelete(p.id, p.name)}
-                            style={{ padding: '5px 12px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500 }}>
-                            Delete
+                            style={{ display:'flex', alignItems:'center', gap:4, padding: '5px 12px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500 }}>
+                            <IconTrash size={12}/> Delete
                           </button>
                         </div>
                       </td>
@@ -342,8 +345,9 @@ export default function AdminProductsPage() {
 
               {/* Nav hint */}
               {!form.id && form.slug && (
-                <div style={{ background: '#e8f5e9', border: '1px solid #c8e6c9', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 13, color: '#2e7d32' }}>
-                  💡 After saving, add this to Navigation: <strong>/products/{form.slug}</strong>
+                <div style={{ display:'flex', alignItems:'flex-start', gap:8, background: '#e8f5e9', border: '1px solid #c8e6c9', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 13, color: '#2e7d32' }}>
+                  <IconInfo size={15} />
+                  <span>After saving, add to Navigation: <strong>/products/{form.slug}</strong></span>
                 </div>
               )}
 

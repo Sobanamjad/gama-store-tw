@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { signOut } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { IconLogout, IconUser, IconPlus, IconEdit, IconTrash, IconArrowLeft } from '@/components/admin/Icons';
 
 interface NavItem {
   id: string;
@@ -104,15 +105,15 @@ function TreeRow({
         </span>
         <button
           onClick={() => onEdit(item)}
-          style={{ padding: '4px 12px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', marginRight: 6 }}
+          style={{ display:'flex', alignItems:'center', gap:4, padding: '4px 12px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', marginRight: 6 }}
         >
-          Edit
+          <IconEdit size={12}/> Edit
         </button>
         <button
           onClick={() => onDelete(item.id)}
-          style={{ padding: '4px 12px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}
+          style={{ display:'flex', alignItems:'center', gap:4, padding: '4px 12px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}
         >
-          Delete
+          <IconTrash size={12}/> Delete
         </button>
       </div>
       {item.children.map((child) => (
@@ -257,10 +258,10 @@ export default function NavigationAdminPage() {
           <span style={{ color: '#999', fontSize: 13 }}>Admin Panel › Navigation</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontSize: 14, color: '#444' }}>👋 {user?.name ?? user?.email}</span>
+          <span style={{ fontSize: 14, color: '#444' }}><IconUser size={14}/> {user?.name ?? user?.email}</span>
           <button onClick={() => signOut({ callbackUrl: '/admin/login' })}
-            style={{ padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', fontWeight: 500 }}>
-            Logout
+            style={{ display:'flex', alignItems:'center', gap:6, padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', fontWeight: 500 }}>
+            <IconLogout size={14}/> Logout
           </button>
         </div>
       </nav>
@@ -270,12 +271,12 @@ export default function NavigationAdminPage() {
           <h1 style={{ fontSize: 24, fontWeight: 700, color: '#1a1a1a', margin: 0 }}>Navigation Management</h1>
           <div style={{ display: 'flex', gap: 12 }}>
             <Link href="/admin/dashboard"
-              style={{ padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none', display: 'inline-block' }}>
-              Back to Dashboard
+              style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none' }}>
+              <IconArrowLeft size={14}/> Dashboard
             </Link>
             <button onClick={openAdd}
-              style={{ padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
-              + Add Item
+              style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
+              <IconPlus size={14}/> Add Item
             </button>
           </div>
         </div>

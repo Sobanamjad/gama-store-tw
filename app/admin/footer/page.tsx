@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { signOut } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { IconLogout, IconUser, IconPlus, IconEdit, IconTrash, IconArrowLeft } from '@/components/admin/Icons';
 
 interface FooterItem {
   id: string;
@@ -136,10 +137,12 @@ export default function FooterAdminPage() {
           <span style={{ color: '#999', fontSize: 13 }}>Admin Panel › Footer</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontSize: 14, color: '#444' }}>👋 {user?.name ?? user?.email}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: '#444' }}>
+            <IconUser size={14} /><span>{user?.name ?? user?.email}</span>
+          </div>
           <button onClick={() => signOut({ callbackUrl: '/admin/login' })}
-            style={{ padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', fontWeight: 500 }}>
-            Logout
+            style={{ display:'flex', alignItems:'center', gap:6, padding: '7px 16px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', fontWeight: 500 }}>
+            <IconLogout size={14} /> Logout
           </button>
         </div>
       </nav>
@@ -149,12 +152,12 @@ export default function FooterAdminPage() {
           <h1 style={{ fontSize: 24, fontWeight: 700, color: '#1a1a1a', margin: 0 }}>Footer Management</h1>
           <div style={{ display: 'flex', gap: 12 }}>
             <Link href="/admin/dashboard"
-              style={{ padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none', display: 'inline-block' }}>
-              Back to Dashboard
+              style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#37474f', color: '#fff', borderRadius: 8, fontSize: 14, fontWeight: 500, textDecoration: 'none' }}>
+              <IconArrowLeft size={14}/> Dashboard
             </Link>
             <button onClick={openAdd}
-              style={{ padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
-              + Add Item
+              style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
+              <IconPlus size={14}/> Add Item
             </button>
           </div>
         </div>
@@ -178,12 +181,12 @@ export default function FooterAdminPage() {
                         {item.href || '—'}
                       </span>
                       <button onClick={() => openEdit(item)}
-                        style={{ padding: '3px 10px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 5, fontSize: 12, cursor: 'pointer', marginLeft: 4 }}>
-                        Edit
+                        style={{ display:'flex', alignItems:'center', gap:4, padding: '3px 10px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 5, fontSize: 12, cursor: 'pointer', marginLeft: 4 }}>
+                        <IconEdit size={11}/> Edit
                       </button>
                       <button onClick={() => handleDelete(item.id)}
-                        style={{ padding: '3px 10px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 5, fontSize: 12, cursor: 'pointer' }}>
-                        Delete
+                        style={{ display:'flex', alignItems:'center', gap:4, padding: '3px 10px', background: '#f44336', color: '#fff', border: 'none', borderRadius: 5, fontSize: 12, cursor: 'pointer' }}>
+                        <IconTrash size={11}/> Delete
                       </button>
                     </div>
                   ))
