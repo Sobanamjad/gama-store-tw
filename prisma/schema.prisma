@@ -8,9 +8,9 @@ datasource db {
 }
 
 model Product {
-  id              String   @id @default(cuid())
+  id              String      @id @default(cuid())
   name            String
-  slug            String   @unique
+  slug            String      @unique
   image           String
   price           Int
   salePrice       Int?
@@ -18,9 +18,10 @@ model Product {
   status          String
   category        String
   galleryImages   String[]
-  descriptionHtml String   @default("")
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  descriptionHtml String      @default("")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  orderItems      OrderItem[]
 }
 
 model AdminUser {
@@ -31,16 +32,54 @@ model AdminUser {
   createdAt DateTime @default(now())
 }
 
-model NavigationItem {
+model Customer {
   id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  customerId  String?
+  customer    Customer?   @relation(fields: [customerId], references: [id])
+  guestName   String?
+  guestEmail  String?
+  guestPhone  String?
+  address     String?
+  note        String?
+  status      String      @default("pending")
+  total       Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  name      String
+  image     String
+  price     Int
+  quantity  Int
+}
+
+model NavigationItem {
+  id        String           @id @default(cuid())
   label     String
   href      String?
   parentId  String?
-  order     Int      @default(0)
-  parent    NavigationItem? @relation("NavigationHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  order     Int              @default(0)
+  parent    NavigationItem?  @relation("NavigationHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
   children  NavigationItem[] @relation("NavigationHierarchy")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
 }
 
 model FooterItem {

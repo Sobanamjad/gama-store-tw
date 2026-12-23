@@ -437,10 +437,6 @@ export type NavigationItemUncheckedCreateNestedManyWithoutParentInput = {
   connect?: Prisma.NavigationItemWhereUniqueInput | Prisma.NavigationItemWhereUniqueInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type NavigationItemUpdateOneWithoutChildrenNestedInput = {
   create?: Prisma.XOR<Prisma.NavigationItemCreateWithoutChildrenInput, Prisma.NavigationItemUncheckedCreateWithoutChildrenInput>
   connectOrCreate?: Prisma.NavigationItemCreateOrConnectWithoutChildrenInput

@@ -28,6 +28,21 @@ export type Product = Prisma.ProductModel
  */
 export type AdminUser = Prisma.AdminUserModel
 /**
+ * Model Customer
+ * 
+ */
+export type Customer = Prisma.CustomerModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel
+/**
  * Model NavigationItem
  * 
  */

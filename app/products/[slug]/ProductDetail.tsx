@@ -3,18 +3,30 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
+import { useCart } from '@/lib/cartContext';
 
 export default function ProductDetail({ product }: { product: Product }) {
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+  const { addItem } = useCart();
 
   const hasSale = Boolean(product.salePrice && product.salePrice < product.price);
   const isVariable = product.priceMax != null;
   const allImages = product.galleryImages?.length > 0 ? product.galleryImages : [product.image];
+  const displayPrice = product.salePrice ?? product.price;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Added to cart!');
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.image,
+      price: displayPrice,
+    }, quantity);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
   };
 
   return (
@@ -129,8 +141,9 @@ export default function ProductDetail({ product }: { product: Product }) {
                               size={4}
                             />
                           </div>
-                          <button type="submit" className="single_add_to_cart_button button alt">
-                            加入購物車
+                          <button type="submit" className="single_add_to_cart_button button alt"
+                            style={{ background: added ? '#2e7d32' : undefined, transition: 'background 0.3s' }}>
+                            {added ? '✓ 已加入購物車' : '加入購物車'}
                           </button>
                         </form>
 

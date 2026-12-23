@@ -15,6 +15,9 @@ interface NavTreeItem {
   children: NavTreeItem[];
 }
 
+import { useCart } from '@/lib/cartContext';
+import { useCustomer } from '@/lib/customerContext';
+
 function treeToNavItem(item: NavTreeItem): NavItem {
   return {
     label: item.label,
@@ -28,6 +31,8 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [navigation, setNavigation] = useState<NavItem[]>(fallbackNavigation);
+  const { count } = useCart();
+  const { customer } = useCustomer();
 
   useEffect(() => {
     fetch('/api/nav')
@@ -65,7 +70,7 @@ export default function Header() {
             <div className="container">
               <div className="row align-items-center">
                 <div className="col-lg-3">
-                  <div className="site-branding">
+                  <div className="site-branding" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                     <Link href="/" rel="home">
                       <Image
                         src="/assets/images/gama-logo110-1.png"
@@ -76,6 +81,21 @@ export default function Header() {
                         priority
                       />
                     </Link>
+                    {/* Cart + Account icons */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 'auto' }}>
+                      <Link href="/account" style={{ color: '#333', fontSize: 13, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span className="d-none d-lg-inline" style={{ fontSize: 12 }}>{customer ? customer.name.split(' ')[0] : '登入'}</span>
+                      </Link>
+                      <Link href="/cart" style={{ position: 'relative', color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        {count > 0 && (
+                          <span style={{ position: 'absolute', top: -6, right: -8, background: '#EB5A3E', color: '#fff', borderRadius: '50%', width: 16, height: 16, fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1 }}>
+                            {count > 9 ? '9+' : count}
+                          </span>
+                        )}
+                      </Link>
+                    </div>
                   </div>
                   <div className="mobile-menu-container">
                     <div className="slicknav_menu">
