@@ -24,6 +24,17 @@ interface FormState {
 
 const COLUMNS = [1, 2, 3, 4] as const;
 
+// Original site's footer menu — one-click addable presets
+const FOOTER_MENU_PRESETS = [
+  { label: 'GAMA 官網首頁', href: 'https://www.gama.tw/' },
+  { label: 'GAMA 商城', href: '/' },
+  { label: 'GAMA方案', href: null },
+  { label: 'GAMA 汽車/機車百貨', href: null },
+  { label: 'GAMA 會員', href: null },
+  { label: '購物車', href: '/cart' },
+  { label: '購物需知', href: null },
+] as const;
+
 export default function FooterAdminPage() {
   const [items, setItems] = useState<FooterItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -76,6 +87,40 @@ export default function FooterAdminPage() {
     if (!confirm('Delete this footer item?')) return;
     await fetch(`/api/admin/footer?id=${id}`, { method: 'DELETE' });
     fetchItems();
+  };
+
+  const existingLabels = new Set(items.map((i) => i.label));
+
+  const saveItem = async (payload: {
+    id?: string;
+    label: string;
+    href: string | null;
+    column: number;
+    order: number;
+  }) => {
+    const res = await fetch('/api/admin/footer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) await fetchItems();
+  };
+
+  const handlePresetAdd = async (preset: { label: string; href: string | null }) => {
+    const siblings = items.filter((i) => i.column === 1).sort((a, b) => a.order - b.order);
+    const order = siblings.length === 0 ? 0 : siblings[siblings.length - 1].order + 1;
+    await saveItem({ label: preset.label, href: preset.href, column: 1, order });
+  };
+
+  const handlePresetAddAll = async () => {
+    let order = items.filter((i) => i.column === 1).reduce((m, i) => Math.max(m, i.order), -1) + 1;
+    const step = 10;
+    for (const preset of FOOTER_MENU_PRESETS) {
+      if (existingLabels.has(preset.label)) continue;
+      await saveItem({ label: preset.label, href: preset.href, column: 1, order });
+      existingLabels.add(preset.label);
+      order += step;
+    }
   };
 
   const computeOrder = (column: number, afterSiblingId: string): number => {
@@ -159,6 +204,37 @@ export default function FooterAdminPage() {
               style={{ display:'flex', alignItems:'center', gap:6, padding: '10px 20px', background: '#086abd', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
               <IconPlus size={14}/> Add Item
             </button>
+          </div>
+        </div>
+
+        {/* Quick add — original footer menu presets */}
+        <div style={{ background: '#fff', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', padding: '16px 20px', marginBottom: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <span style={{ fontWeight: 600, fontSize: 14, color: '#444' }}>
+              Quick add — original footer menu
+              <span style={{ marginLeft: 8, fontWeight: 400, color: '#aaa', fontSize: 12 }}>
+                (click to add a preset link to Menu Group 1)
+              </span>
+            </span>
+            <button onClick={handlePresetAddAll}
+              style={{ padding: '7px 16px', background: '#37474f', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontWeight: 500 }}>
+              Add all missing
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {FOOTER_MENU_PRESETS.map((preset) => {
+              const exists = existingLabels.has(preset.label);
+              return (
+                <button key={preset.label} disabled={exists} onClick={() => handlePresetAdd(preset)}
+                  style={{
+                    display:'flex', alignItems:'center', gap:6, padding: '7px 14px', fontSize: 13, borderRadius: 20, cursor: exists ? 'default' : 'pointer',
+                    background: exists ? '#f0f0f0' : '#e3f2fd', color: exists ? '#bbb' : '#086abd',
+                    border: `1px solid ${exists ? '#e0e0e0' : '#90caf9'}`, fontWeight: 500,
+                  }}>
+                  {exists ? '✓ ' : '+ '}{preset.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
