@@ -1031,6 +1031,29 @@ const navigationData = [
 ];
 
 async function main() {
+  // Seed products (create only — never overwrites admin edits)
+  console.log('Seeding products...');
+  for (const p of productsData) {
+    const exists = await prisma.product.findUnique({ where: { slug: p.slug } });
+    if (!exists) {
+      await prisma.product.create({
+        data: {
+          slug: p.slug,
+          name: p.name,
+          image: p.image,
+          price: p.price,
+          salePrice: p.salePrice ?? null,
+          priceMax: p.priceMax ?? null,
+          status: p.status,
+          category: p.category,
+          galleryImages: p.galleryImages,
+          descriptionHtml: p.descriptionHtml,
+          featured: true,
+        },
+      });
+    }
+  }
+
   console.log('Seeding navigation...');
   await prisma.navigationItem.deleteMany();
 
