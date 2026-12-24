@@ -5,8 +5,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useCart } from '@/lib/cartContext';
 
-const fmt = (n: number) => 'NT$' + n.toLocaleString();
-
 export default function CartPage() {
   const { items, total, removeItem, updateQty } = useCart();
 

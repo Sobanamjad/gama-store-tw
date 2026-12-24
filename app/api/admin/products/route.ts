@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { auth } from '@/lib/auth';
 
 export async function GET() {
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
         featured: false,
       },
     });
+    revalidateTag('products', { expire: 0 });
     return NextResponse.json(product, { status: 201 });
   } catch (error) {
     console.error('Products POST error:', error);
@@ -75,6 +77,7 @@ export async function PUT(request: Request) {
         descriptionHtml: descriptionHtml || '',
       },
     });
+    revalidateTag('products', { expire: 0 });
     return NextResponse.json(product);
   } catch (error) {
     console.error('Products PUT error:', error);
@@ -90,6 +93,7 @@ export async function DELETE(request: Request) {
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
     const { prisma } = await import('@/lib/prisma');
     await prisma.product.delete({ where: { id } });
+    revalidateTag('products', { expire: 0 });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Products DELETE error:', error);

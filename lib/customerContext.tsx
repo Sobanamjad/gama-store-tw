@@ -17,12 +17,10 @@ export function CustomerProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(() => {
-    setLoading(true);
     fetch('/api/customer/me')
       .then(r => r.json())
-      .then(data => setCustomer(data))
-      .catch(() => setCustomer(null))
-      .finally(() => setLoading(false));
+      .then(data => { setCustomer(data); setLoading(false); })
+      .catch(() => { setCustomer(null); setLoading(false); });
   }, []);
 
   const logout = useCallback(async () => {

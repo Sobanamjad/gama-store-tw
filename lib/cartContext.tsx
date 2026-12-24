@@ -25,19 +25,27 @@ const STORAGE_KEY = 'gama_cart';
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [hydrated, setHydrated] = useState(false);
 
-  // Load from localStorage on mount
+  // Load from localStorage after mount (async so hydration stays consistent),
+  // and only start persisting once that initial read has happened.
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) setItems(JSON.parse(stored));
-    } catch { /* ignore */ }
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!cancelled && stored) setItems(JSON.parse(stored));
+      } catch { /* ignore */ }
+      if (!cancelled) setHydrated(true);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   // Persist on change
   useEffect(() => {
+    if (!hydrated) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+  }, [items, hydrated]);
 
   const addItem = useCallback((item: Omit<CartItem, 'quantity'>, qty = 1) => {
     setItems(prev => {

@@ -43,14 +43,6 @@ export default function FooterAdminPage() {
   const [saving, setSaving] = useState(false);
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
 
-  useEffect(() => {
-    fetch('/api/auth/session')
-      .then((r) => r.json())
-      .then((d) => setUser(d.user))
-      .catch(() => null);
-    fetchItems();
-  }, []);
-
   const fetchItems = async () => {
     setLoading(true);
     try {
@@ -63,6 +55,14 @@ export default function FooterAdminPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetch('/api/auth/session')
+      .then((r) => r.json())
+      .then((d) => setUser(d.user))
+      .catch(() => null);
+    fetchItems();
+  }, []);
 
   const openAdd = () => {
     setForm({ label: '', href: '', column: 1, afterSiblingId: '' });
@@ -115,10 +115,11 @@ export default function FooterAdminPage() {
   const handlePresetAddAll = async () => {
     let order = items.filter((i) => i.column === 1).reduce((m, i) => Math.max(m, i.order), -1) + 1;
     const step = 10;
+    const added = new Set(existingLabels);
     for (const preset of FOOTER_MENU_PRESETS) {
-      if (existingLabels.has(preset.label)) continue;
+      if (added.has(preset.label)) continue;
       await saveItem({ label: preset.label, href: preset.href, column: 1, order });
-      existingLabels.add(preset.label);
+      added.add(preset.label);
       order += step;
     }
   };

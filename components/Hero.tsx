@@ -23,10 +23,6 @@ export default function Hero() {
     () => setCurrent((p) => (p + 1) % heroSlides.length),
     []
   );
-  const prev = useCallback(
-    () => setCurrent((p) => (p - 1 + heroSlides.length) % heroSlides.length),
-    []
-  );
 
   useEffect(() => {
     const t = setInterval(next, 5000);

@@ -15,14 +15,14 @@ async function main() {
   console.log('Seeding navigation...');
   await prisma.navigationItem.deleteMany();
 
-  // Top level items
-  const home    = await create('GAMA 官網首頁', 'https://www.gama.tw/', null, 1);
-  const shop    = await create('GAMA 商城',      '/',                    null, 2);
+  // Top level items (only the ones referenced below need ids)
+  await create('GAMA 官網首頁', 'https://www.gama.tw/', null, 1);
+  await create('GAMA 商城', '/', null, 2);
   const plans   = await create('GAMA方案',        null,                   null, 3);
   const store   = await create('GAMA 汽車/機車百貨', null,                null, 4);
-  const member  = await create('GAMA 會員',        null,                   null, 5);
-  const cart    = await create('購物車',            '/cart',                null, 6);
-  const info    = await create('購物需知',           null,                   null, 7);
+  await create('GAMA 會員',        null,                   null, 5);
+  await create('購物車',            '/cart',                null, 6);
+  await create('購物需知',           null,                   null, 7);
 
   // GAMA方案 children
   const film    = await create('GAMA 隔熱紙方案',   null, plans.id, 1);

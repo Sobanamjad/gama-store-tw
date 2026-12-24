@@ -40,14 +40,6 @@ function buildTree(flat: FlatNavItem[]): NavItem[] {
   return roots;
 }
 
-function flattenTree(items: NavItem[], flat: FlatNavItem[] = []): FlatNavItem[] {
-  for (const item of items) {
-    flat.push({ id: item.id, label: item.label, href: item.href, parentId: item.parentId, order: item.order });
-    if (item.children.length > 0) flattenTree(item.children, flat);
-  }
-  return flat;
-}
-
 /** Returns full label path like "GAMA方案 > GAMA 隔熱紙方案" */
 function getItemPath(item: FlatNavItem, all: FlatNavItem[]): string {
   const parts: string[] = [item.label];
@@ -141,14 +133,6 @@ export default function NavigationAdminPage() {
   const [saving, setSaving] = useState(false);
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
 
-  useEffect(() => {
-    fetch('/api/auth/session')
-      .then((r) => r.json())
-      .then((d) => setUser(d.user))
-      .catch(() => null);
-    fetchItems();
-  }, []);
-
   const fetchItems = async () => {
     setLoading(true);
     try {
@@ -163,6 +147,14 @@ export default function NavigationAdminPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetch('/api/auth/session')
+      .then((r) => r.json())
+      .then((d) => setUser(d.user))
+      .catch(() => null);
+    fetchItems();
+  }, []);
 
   const openAdd = () => {
     setForm({ label: '', href: '', parentId: '', afterSiblingId: '' });
@@ -284,7 +276,7 @@ export default function NavigationAdminPage() {
         <div style={{ background: '#fff', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', overflow: 'hidden' }}>
           {treeItems.length === 0 ? (
             <div style={{ padding: 40, textAlign: 'center', color: '#999' }}>
-              No navigation items yet. Click "Add Item" to create one.
+              No navigation items yet. Click &quot;Add Item&quot; to create one.
             </div>
           ) : (
             treeItems.map((item) => (

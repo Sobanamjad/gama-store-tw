@@ -21,6 +21,7 @@ export async function POST(request: Request) {
     const item = await prisma.footerItem.create({ data: { label, href: href || null, column: column || 1, order: order || 0 } });
     return NextResponse.json(item);
   } catch (error) {
+    console.error('Footer POST error:', error);
     return NextResponse.json({ error: 'Failed' }, { status: 500 });
   }
 }
@@ -34,6 +35,7 @@ export async function PUT(request: Request) {
     const item = await prisma.footerItem.update({ where: { id }, data: { label, href: href || null, column: column || 1, order: order || 0 } });
     return NextResponse.json(item);
   } catch (error) {
+    console.error('Footer PUT error:', error);
     return NextResponse.json({ error: 'Failed' }, { status: 500 });
   }
 }
@@ -48,6 +50,7 @@ export async function DELETE(request: Request) {
     await prisma.footerItem.delete({ where: { id } });
     return NextResponse.json({ success: true });
   } catch (error) {
+    console.error('Footer DELETE error:', error);
     return NextResponse.json({ error: 'Failed' }, { status: 500 });
   }
 }

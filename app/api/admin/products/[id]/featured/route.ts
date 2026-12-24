@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { auth } from '@/lib/auth';
 
 export async function PATCH(
@@ -18,6 +19,7 @@ export async function PATCH(
       data: { featured: Boolean(featured) },
     });
 
+    revalidateTag('products', { expire: 0 });
     return NextResponse.json({ id: product.id, featured: product.featured });
   } catch (error) {
     console.error('Featured toggle error:', error);

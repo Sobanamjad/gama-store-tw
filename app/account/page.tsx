@@ -18,7 +18,7 @@ export default function AccountPage() {
   const router = useRouter();
   const { customer, loading, logout } = useCustomer();
   const [orders, setOrders] = useState<Order[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersLoading, setOrdersLoading] = useState(true);
 
   useEffect(() => {
     if (!loading && !customer) router.push('/login');
@@ -26,12 +26,13 @@ export default function AccountPage() {
 
   useEffect(() => {
     if (!customer) return;
-    setOrdersLoading(true);
+    let cancelled = false;
     fetch('/api/orders')
       .then(r => r.json())
-      .then(data => setOrders(Array.isArray(data) ? data : []))
-      .catch(() => setOrders([]))
-      .finally(() => setOrdersLoading(false));
+      .then(data => { if (!cancelled) setOrders(Array.isArray(data) ? data : []); })
+      .catch(() => { if (!cancelled) setOrders([]); })
+      .finally(() => { if (!cancelled) setOrdersLoading(false); });
+    return () => { cancelled = true; };
   }, [customer]);
 
   const handleLogout = async () => {

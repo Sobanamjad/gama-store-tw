@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ImagePicker from '@/components/admin/ImagePicker';
 import GalleryPicker from '@/components/admin/GalleryPicker';
-import { IconLogout, IconUser, IconPlus, IconEdit, IconTrash, IconArrowLeft, IconSearch, IconInfo } from '@/components/admin/Icons';
+import { IconLogout, IconUser, IconPlus, IconEdit, IconTrash, IconArrowLeft, IconInfo } from '@/components/admin/Icons';
 
 interface Product {
   id: string;
@@ -50,11 +50,6 @@ export default function AdminProductsPage() {
   const [search, setSearch] = useState('');
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
 
-  useEffect(() => {
-    fetch('/api/auth/session').then(r => r.json()).then(d => setUser(d.user)).catch(() => null);
-    fetchProducts();
-  }, []);
-
   const fetchProducts = async () => {
     setLoading(true);
     try {
@@ -64,6 +59,11 @@ export default function AdminProductsPage() {
     } catch { setProducts([]); }
     finally { setLoading(false); }
   };
+
+  useEffect(() => {
+    fetch('/api/auth/session').then(r => r.json()).then(d => setUser(d.user)).catch(() => null);
+    fetchProducts();
+  }, []);
 
   const openCreate = () => {
     setForm(EMPTY_FORM);
