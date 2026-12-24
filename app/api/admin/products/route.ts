@@ -44,7 +44,7 @@ export async function POST(request: Request) {
         category,
         galleryImages: galleryImages || [],
         descriptionHtml: descriptionHtml || '',
-        featured: false,
+        featured: true,
       },
     });
     revalidateTag('products', { expire: 0 });
