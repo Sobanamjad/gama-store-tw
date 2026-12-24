@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { signOut } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -133,7 +133,7 @@ export default function NavigationAdminPage() {
   const [saving, setSaving] = useState(false);
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
 
-  const fetchItems = async () => {
+  const fetchItems = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/navigation');
@@ -146,14 +146,27 @@ export default function NavigationAdminPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetch('/api/auth/session')
       .then((r) => r.json())
       .then((d) => setUser(d.user))
       .catch(() => null);
-    fetchItems();
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoading(true);
+    fetch('/api/admin/navigation')
+      .then((res) => res.json())
+      .then((data: FlatNavItem[]) => {
+        const sorted = [...data].sort((a, b) => a.order - b.order);
+        setFlatItems(sorted);
+        setTreeItems(buildTree(sorted));
+      })
+      .catch(() => { /* ignore */ })
+      .finally(() => setLoading(false));
   }, []);
 
   const openAdd = () => {

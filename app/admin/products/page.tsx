@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { signOut } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,7 +50,7 @@ export default function AdminProductsPage() {
   const [search, setSearch] = useState('');
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
 
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/products');
@@ -58,11 +58,20 @@ export default function AdminProductsPage() {
       setProducts(Array.isArray(data) ? data : []);
     } catch { setProducts([]); }
     finally { setLoading(false); }
-  };
+  }, []);
 
   useEffect(() => {
     fetch('/api/auth/session').then(r => r.json()).then(d => setUser(d.user)).catch(() => null);
-    fetchProducts();
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoading(true);
+    fetch('/api/admin/products')
+      .then(res => res.json())
+      .then(data => setProducts(Array.isArray(data) ? data : []))
+      .catch(() => setProducts([]))
+      .finally(() => setLoading(false));
   }, []);
 
   const openCreate = () => {

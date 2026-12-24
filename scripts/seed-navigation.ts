@@ -20,9 +20,9 @@ async function main() {
   await create('GAMA 商城', '/', null, 2);
   const plans   = await create('GAMA方案',        null,                   null, 3);
   const store   = await create('GAMA 汽車/機車百貨', null,                null, 4);
-  await create('GAMA 會員',        null,                   null, 5);
+  const member  = await create('GAMA 會員',        null,                   null, 5);
   await create('購物車',            '/cart',                null, 6);
-  await create('購物需知',           null,                   null, 7);
+  const info    = await create('購物需知',           null,                   null, 7);
 
   // GAMA方案 children
   const film    = await create('GAMA 隔熱紙方案',   null, plans.id, 1);
