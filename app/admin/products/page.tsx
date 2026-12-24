@@ -19,6 +19,7 @@ interface Product {
   category: string;
   galleryImages: string[];
   descriptionHtml: string;
+  featured: boolean;
 }
 
 type FormData = Omit<Product, 'id'> & { id?: string; galleryImagesRaw: string };
@@ -79,6 +80,15 @@ export default function AdminProductsPage() {
     if (!confirm(`Delete "${name}"?`)) return;
     await fetch(`/api/admin/products?id=${id}`, { method: 'DELETE' });
     fetchProducts();
+  };
+
+  const handleFeaturedToggle = async (id: string, current: boolean) => {
+    await fetch(`/api/admin/products/${id}/featured`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ featured: !current }),
+    });
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, featured: !current } : p));
   };
 
   const handleNameChange = (name: string) => {
@@ -190,7 +200,7 @@ export default function AdminProductsPage() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                 <thead>
                   <tr style={{ background: '#fafafa', borderBottom: '1px solid #eee' }}>
-                    {['', 'Name', 'Slug', 'Category', 'Price', 'Status', 'Actions'].map(h => (
+                    {['', 'Name', 'Slug', 'Category', 'Price', 'Featured', 'Status', 'Actions'].map(h => (
                       <th key={h} style={{ padding: '12px 16px', textAlign: 'left', color: '#666', fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{h}</th>
                     ))}
                   </tr>
@@ -220,6 +230,25 @@ export default function AdminProductsPage() {
                             <span style={{ color: '#e53935', fontWeight: 600 }}>{fmt(p.salePrice)}</span>
                           </span>
                         ) : fmt(p.price)}
+                      </td>
+                      <td style={{ padding: '12px 16px' }}>
+                        <button
+                          onClick={() => handleFeaturedToggle(p.id, p.featured)}
+                          title={p.featured ? 'Remove from homepage' : 'Add to homepage'}
+                          style={{
+                            background: p.featured ? '#fff3e0' : '#f5f5f5',
+                            color: p.featured ? '#e65100' : '#aaa',
+                            border: `1px solid ${p.featured ? '#ffcc80' : '#ddd'}`,
+                            borderRadius: 6,
+                            padding: '4px 10px',
+                            fontSize: 12,
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                            transition: 'all 0.2s',
+                          }}
+                        >
+                          {p.featured ? '★ Featured' : '☆ Add'}
+                        </button>
                       </td>
                       <td style={{ padding: '12px 16px' }}>
                         <span style={{ background: p.status === 'in-stock' ? '#e8f5e9' : '#fce4ec', color: p.status === 'in-stock' ? '#2e7d32' : '#c62828', padding: '3px 10px', borderRadius: 20, fontSize: 12, fontWeight: 500 }}>

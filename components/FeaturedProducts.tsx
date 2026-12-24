@@ -1,9 +1,9 @@
-import { getProducts } from '@/lib/products';
+import { getFeaturedProducts } from '@/lib/products';
 import ProductCard from './ProductCard';
 import Link from 'next/link';
 
 export default async function FeaturedProducts() {
-  const products = await getProducts();
+  const products = await getFeaturedProducts();
 
   return (
     <section className="py-12 px-4 max-w-[1200px] mx-auto">

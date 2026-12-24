@@ -10,6 +10,7 @@ export interface Product {
   category: string;
   galleryImages: string[];
   descriptionHtml: string;
+  featured: boolean;
 }
 
 export interface NavItem {

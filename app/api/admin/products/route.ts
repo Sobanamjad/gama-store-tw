@@ -43,6 +43,7 @@ export async function POST(request: Request) {
         category,
         galleryImages: galleryImages || [],
         descriptionHtml: descriptionHtml || '',
+        featured: false,
       },
     });
     return NextResponse.json(product, { status: 201 });
