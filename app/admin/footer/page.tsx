@@ -168,7 +168,7 @@ export default function FooterAdminPage() {
             return (
               <div key={col} style={{ background: '#fff', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', overflow: 'hidden' }}>
                 <div style={{ padding: '12px 16px', borderBottom: '1px solid #eee', background: '#fafafa', fontWeight: 600, fontSize: 14, color: '#444' }}>
-                  Column {col}
+                  Menu Group {col}
                   <span style={{ marginLeft: 8, fontWeight: 400, color: '#aaa', fontSize: 12 }}>({colItems.length} items)</span>
                 </div>
                 {colItems.length === 0 ? (
@@ -217,11 +217,11 @@ export default function FooterAdminPage() {
               </div>
 
               <div style={{ marginBottom: 16 }}>
-                <label style={labelStyle}>Column</label>
+                <label style={labelStyle}>Menu Group (links render in footer menu, ordered by group then position)</label>
                 <select value={form.column}
                   onChange={(e) => setForm((f) => ({ ...f, column: Number(e.target.value), afterSiblingId: '' }))}
                   style={inputStyle}>
-                  {COLUMNS.map((c) => <option key={c} value={c}>Column {c}</option>)}
+                  {COLUMNS.map((c) => <option key={c} value={c}>Menu Group {c}</option>)}
                 </select>
               </div>
 

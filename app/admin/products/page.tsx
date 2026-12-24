@@ -27,6 +27,7 @@ type FormData = Omit<Product, 'id'> & { id?: string; galleryImagesRaw: string };
 const EMPTY_FORM: FormData = {
   name: '', slug: '', image: '', price: 0, salePrice: null, priceMax: null,
   status: 'in-stock', category: '', galleryImages: [], galleryImagesRaw: '', descriptionHtml: '',
+  featured: false,
 };
 
 const CATEGORIES = ['隔熱紙', '玻璃外貼膜', '車漆保護膜', '美容', '配件', '救援電池', '機車電池'];
